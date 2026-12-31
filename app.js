@@ -9,7 +9,6 @@
   const replayBtn = document.getElementById("replay-btn");
   const toggleModeBtn = document.getElementById("toggle-mode-btn");
   const greetingOverlay = document.getElementById("greeting-overlay");
-  const doodlesLayer = document.getElementById("doodles-layer");
 
   let flowersOnlyMode = false;
   let greetingPopped = false;
@@ -1207,11 +1206,10 @@
     ctx.drawImage(sheetCanvas, drawX, drawY);
     ctx.globalCompositeOperation = "source-over";
 
-    // Trigger bendy greeting & character doodles pop-up as the lilies begin blooming (~2.0s)
+    // Trigger bendy greeting pop-up as the lilies begin blooming (~2.0s)
     if (!greetingPopped && t >= 2.0) {
       greetingPopped = true;
       greetingOverlay.classList.add("is-popped");
-      doodlesLayer.classList.add("is-popped");
     }
 
     // New Year celebratory sparkles & firework bursts (hidden in flowers-only mode)
@@ -1228,7 +1226,6 @@
   function resetPopAnimations() {
     greetingPopped = false;
     greetingOverlay.classList.remove("is-popped");
-    doodlesLayer.classList.remove("is-popped");
     // Force reflow so CSS pop-up keyframes replay cleanly from the start
     void greetingOverlay.offsetWidth;
   }
@@ -1243,7 +1240,6 @@
   toggleModeBtn.addEventListener("click", () => {
     flowersOnlyMode = !flowersOnlyMode;
     greetingOverlay.classList.toggle("is-hidden", flowersOnlyMode);
-    doodlesLayer.classList.toggle("is-hidden", flowersOnlyMode);
     toggleModeBtn.setAttribute("aria-pressed", String(flowersOnlyMode));
     toggleModeBtn.textContent = flowersOnlyMode ? "✦ show greeting" : "✦ flowers only";
   });
