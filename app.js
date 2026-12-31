@@ -13,171 +13,187 @@
   const EDGE_CHARS = ["|", "-", "/", "\\"];
   const ALL_CHARS = RAMP + EDGE_CHARS.join("");
 
-  // Upper-left key light (matches the reel's 3D lighting direction)
-  const KEY_LIGHT = normalize3(-0.52, -0.62, 0.58);
+  // Upper-left key light for rich 3D trumpet & petal curvature
+  const KEY_LIGHT = normalize3(-0.48, -0.58, 0.65);
 
-  // Purplish 4-stop luminance themes: [deep, main, bright, hot]
-  // Varied across rich orchid, amethyst, royal violet, lavender, and plum-rose-purple
-  const THEMES = [
-    // 0: Classic Vivid Orchid-Purple
-    [
-      [48, 10, 86],
-      [164, 52, 224],
-      [228, 170, 255],
-      [255, 245, 206],
-    ],
-    // 1: Royal Amethyst-Violet
-    [
-      [40, 14, 92],
-      [142, 62, 232],
-      [216, 178, 255],
-      [255, 246, 214],
-    ],
-    // 2: Magenta-Orchid (closest to pink-purple crossover)
-    [
-      [66, 12, 82],
-      [196, 56, 206],
-      [242, 174, 244],
-      [255, 242, 198],
-    ],
-    // 3: Soft Pastel Lavender-Lilac
-    [
-      [54, 22, 98],
-      [162, 94, 236],
-      [230, 204, 255],
-      [255, 248, 224],
-    ],
-    // 4: Warm Plum-Violet with Golden Throat
-    [
-      [62, 12, 78],
-      [182, 68, 212],
-      [238, 186, 248],
-      [255, 236, 184],
-    ],
+  // Purplish Stargazer Lily palettes:
+  // stripe = deep central midrib stripe, body = mid petal, edge = crisp white/lilac margin,
+  // speckle = dark plum freckles, throat = fresh lime-green lily center star
+  const PALETTES = [
+    // 0: Classic Purple Stargazer (rich orchid-violet stripe, crisp lavender-white edge)
+    {
+      stripe: [152, 22, 196],
+      body: [204, 102, 242],
+      edge: [248, 238, 255],
+      speckle: [78, 8, 96],
+      throat: [168, 228, 118],
+    },
+    // 1: Deep Royal Amethyst Stargazer
+    {
+      stripe: [128, 26, 212],
+      body: [184, 108, 246],
+      edge: [242, 234, 255],
+      speckle: [62, 10, 108],
+      throat: [158, 222, 116],
+    },
+    // 2: Magenta-Orchid Stargazer (purplish-pink crossover like photo 1 & 3)
+    {
+      stripe: [184, 24, 168],
+      body: [224, 106, 218],
+      edge: [252, 240, 252],
+      speckle: [94, 8, 82],
+      throat: [176, 232, 116],
+    },
+    // 3: Soft White-Lavender Oriental Lily (delicate pale blush-lilac like photo 4 & 5)
+    {
+      stripe: [166, 76, 224],
+      body: [220, 174, 248],
+      edge: [252, 248, 255],
+      speckle: [96, 22, 124],
+      throat: [174, 230, 124],
+    },
+    // 4: Plum-Violet Stargazer
+    {
+      stripe: [158, 20, 178],
+      body: [206, 92, 226],
+      edge: [248, 236, 252],
+      speckle: [82, 8, 88],
+      throat: [166, 226, 112],
+    },
   ];
 
-  // Stem theme: dark forest shadow -> emerald -> bright lime-emerald highlight
+  // Stem & leaf green ramp
   const STEM_THEME = [
-    [14, 50, 22],
-    [34, 124, 54],
-    [76, 206, 102],
-    [156, 244, 168],
+    [12, 48, 20],
+    [32, 118, 50],
+    [72, 188, 92],
+    [144, 232, 148],
   ];
 
-  // 11 Lily Bouquet Layout
-  // Coordinates are in normalized bouquet space: x in [-1, 1], y in [-1, 1] (y=-1 top, y=1 bottom)
-  // Stems converge tightly at bottom-center (0, 1.06)
+  // 11 Lily Bouquet Layout (arranged with natural 3D angles: front-facing, 3/4 trumpet profiles, upward crowns)
   const LILIES = [
-    // 1. Top-Center Crown (tallest)
+    // 1. Top-Center Crown (tallest, tilted slightly upward)
     {
-      x: 0.00, y: -0.72, z: 0.14,
-      scale: 0.235,
-      yaw: 0.08, pitch: -0.20, roll: 0.10,
+      x: 0.01, y: -0.70, z: 0.14,
+      scale: 0.255,
+      yaw: 0.12, pitch: -0.26, roll: 0.08,
       bendX: -0.05,
-      theme: 0,
+      palette: 0,
       stemStart: 0.0, stemDur: 2.3, bloomStart: 2.0, bloomDur: 3.4,
-      phase: 0.2,
+      phase: 0.18,
     },
-    // 2. Upper-Left Peak
+    // 2. Upper-Left Peak (tilted outward left)
     {
-      x: -0.52, y: -0.58, z: 0.06,
-      scale: 0.215,
-      yaw: -0.28, pitch: -0.16, roll: -0.32,
+      x: -0.52, y: -0.56, z: 0.05,
+      scale: 0.235,
+      yaw: -0.36, pitch: -0.22, roll: -0.34,
       bendX: -0.18,
-      theme: 3,
+      palette: 3,
       stemStart: 0.15, stemDur: 2.4, bloomStart: 2.4, bloomDur: 3.5,
-      phase: 1.1,
+      phase: 1.05,
     },
-    // 3. Upper-Right Peak (3/4 profile facing right)
+    // 3. Upper-Right Peak (3/4 trumpet profile facing right)
     {
-      x: 0.50, y: -0.54, z: 0.05,
-      scale: 0.22,
-      yaw: 0.34, pitch: -0.14, roll: 0.26,
+      x: 0.50, y: -0.52, z: 0.06,
+      scale: 0.24,
+      yaw: 0.44, pitch: -0.20, roll: 0.28,
       bendX: 0.18,
-      theme: 1,
+      palette: 1,
       stemStart: 0.22, stemDur: 2.3, bloomStart: 2.7, bloomDur: 3.4,
-      phase: 2.0,
+      phase: 2.05,
     },
-    // 4. Mid-Left Hero (large focal bloom facing forward)
+    // 4. Mid-Left Hero (large focal Stargazer facing almost straight forward)
     {
-      x: -0.34, y: -0.16, z: 0.28,
-      scale: 0.265,
-      yaw: -0.14, pitch: -0.05, roll: -0.16,
+      x: -0.34, y: -0.14, z: 0.30,
+      scale: 0.285,
+      yaw: -0.14, pitch: -0.05, roll: -0.14,
       bendX: -0.14,
-      theme: 2,
+      palette: 2,
       stemStart: 0.1, stemDur: 2.1, bloomStart: 1.8, bloomDur: 3.2,
-      phase: 0.65,
+      phase: 0.55,
     },
     // 5. Center-Core Hero (large-medium focal bloom)
     {
-      x: 0.18, y: -0.20, z: 0.24,
-      scale: 0.245,
-      yaw: 0.12, pitch: -0.06, roll: 0.08,
+      x: 0.19, y: -0.18, z: 0.25,
+      scale: 0.265,
+      yaw: 0.16, pitch: -0.08, roll: 0.12,
       bendX: 0.06,
-      theme: 0,
+      palette: 0,
       stemStart: 0.18, stemDur: 2.2, bloomStart: 2.2, bloomDur: 3.3,
-      phase: 1.55,
+      phase: 1.52,
     },
-    // 6. Far-Left Mid
+    // 6. Far-Left Mid (graceful outward profile)
     {
-      x: -0.80, y: -0.14, z: 0.02,
-      scale: 0.20,
-      yaw: -0.44, pitch: -0.04, roll: -0.38,
+      x: -0.80, y: -0.12, z: 0.02,
+      scale: 0.22,
+      yaw: -0.52, pitch: -0.06, roll: -0.40,
       bendX: -0.30,
-      theme: 1,
+      palette: 1,
       stemStart: 0.35, stemDur: 2.4, bloomStart: 3.2, bloomDur: 3.3,
-      phase: 2.7,
+      phase: 2.75,
     },
-    // 7. Far-Right Mid
+    // 7. Far-Right Mid (graceful outward profile)
     {
-      x: 0.78, y: -0.10, z: 0.02,
-      scale: 0.205,
-      yaw: 0.42, pitch: -0.04, roll: 0.34,
+      x: 0.78, y: -0.08, z: 0.02,
+      scale: 0.225,
+      yaw: 0.50, pitch: -0.05, roll: 0.36,
       bendX: 0.28,
-      theme: 4,
+      palette: 4,
       stemStart: 0.32, stemDur: 2.4, bloomStart: 3.0, bloomDur: 3.4,
-      phase: 3.4,
+      phase: 3.35,
     },
     // 8. Mid-Right Inner
     {
-      x: 0.50, y: 0.22, z: 0.16,
-      scale: 0.225,
-      yaw: 0.24, pitch: 0.08, roll: 0.20,
+      x: 0.50, y: 0.24, z: 0.18,
+      scale: 0.245,
+      yaw: 0.26, pitch: 0.08, roll: 0.22,
       bendX: 0.22,
-      theme: 2,
+      palette: 2,
       stemStart: 0.28, stemDur: 2.2, bloomStart: 2.8, bloomDur: 3.3,
-      phase: 4.1,
+      phase: 4.12,
     },
     // 9. Lower-Left
     {
-      x: -0.58, y: 0.28, z: 0.18,
-      scale: 0.225,
-      yaw: -0.24, pitch: 0.10, roll: -0.26,
+      x: -0.58, y: 0.28, z: 0.20,
+      scale: 0.245,
+      yaw: -0.26, pitch: 0.10, roll: -0.24,
       bendX: -0.24,
-      theme: 3,
+      palette: 3,
       stemStart: 0.24, stemDur: 2.1, bloomStart: 2.5, bloomDur: 3.4,
-      phase: 4.9,
+      phase: 4.88,
     },
     // 10. Lower-Center Front
     {
-      x: -0.06, y: 0.26, z: 0.34,
-      scale: 0.225,
-      yaw: -0.04, pitch: 0.08, roll: 0.14,
+      x: -0.07, y: 0.28, z: 0.36,
+      scale: 0.245,
+      yaw: -0.05, pitch: 0.08, roll: 0.16,
       bendX: -0.04,
-      theme: 1,
+      palette: 1,
       stemStart: 0.40, stemDur: 2.1, bloomStart: 3.4, bloomDur: 3.2,
-      phase: 5.5,
+      phase: 5.52,
     },
     // 11. Lower-Right Front
     {
-      x: 0.26, y: 0.48, z: 0.26,
-      scale: 0.21,
-      yaw: 0.16, pitch: 0.14, roll: 0.10,
+      x: 0.26, y: 0.48, z: 0.28,
+      scale: 0.23,
+      yaw: 0.16, pitch: 0.14, roll: 0.08,
       bendX: 0.12,
-      theme: 4,
+      palette: 4,
       stemStart: 0.44, stemDur: 2.0, bloomStart: 3.6, bloomDur: 3.3,
-      phase: 0.9,
+      phase: 0.92,
     },
+  ];
+
+  // Slender arching lily leaves along the stems (behind the blooms)
+  const LEAVES = [
+    { stemIdx: 1, u: 0.42, dir: -1, len: 0.28, arch: 0.10 },
+    { stemIdx: 2, u: 0.45, dir: 1, len: 0.28, arch: 0.10 },
+    { stemIdx: 5, u: 0.38, dir: -1, len: 0.30, arch: 0.12 },
+    { stemIdx: 6, u: 0.36, dir: 1, len: 0.30, arch: 0.12 },
+    { stemIdx: 8, u: 0.46, dir: -1, len: 0.26, arch: 0.09 },
+    { stemIdx: 7, u: 0.44, dir: 1, len: 0.26, arch: 0.09 },
+    { stemIdx: 9, u: 0.34, dir: -1, len: 0.24, arch: 0.08 },
+    { stemIdx: 10, u: 0.32, dir: 1, len: 0.24, arch: 0.08 },
   ];
 
   // Offscreen canvases for 3-pass compositing (crisp sheet + soft haze)
@@ -187,9 +203,9 @@
   const hazeCanvas = document.createElement("canvas");
   const hazeCtx = hazeCanvas.getContext("2d", { alpha: true });
 
-  // Glyph bitmap atlas (alpha masks per character for blazing-fast pixel-crisp rendering)
-  let glyphW = 6;
-  let glyphH = 8;
+  // Glyph bitmap atlas
+  let glyphW = 5;
+  let glyphH = 7;
   let glyphMasks = new Map();
 
   // Grid dimensions & typed buffers
@@ -201,7 +217,7 @@
   let rBuf = null;
   let gBuf = null;
   let bBuf = null;
-  let kindBuf = null; // 0 = empty, 1 = stem, 2 = petal, 3 = stamen
+  let kindBuf = null; // 0 = empty, 1 = stem/leaf, 2 = petal, 3 = stamen/anther
   let sheetImg = null;
   let sheetPixels = null;
 
@@ -226,12 +242,15 @@
     return v < lo ? lo : v > hi ? hi : v;
   }
 
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
   function smoothstep(edge0, edge1, x) {
     const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
     return t * t * (3 - 2 * t);
   }
 
-  // Non-repeating organic breeze from the reel's formula
   function breeze(x, t) {
     const slow = Math.sin(t * 0.42 + x * 1.7);
     const quick = Math.sin(t * 1.30 + x * 5.3);
@@ -239,7 +258,6 @@
     return 0.6 * slow + 0.1 * quick + 0.3 * gust * gust;
   }
 
-  // 4-stop color ramp interpolation: theme(deep, main, bright, hot)
   function sampleTheme(theme, v, out) {
     const t = clamp(v, 0, 1);
     let c0, c1, f;
@@ -270,7 +288,7 @@
     tmp.width = w;
     tmp.height = h;
     const tctx = tmp.getContext("2d", { willReadFrequently: true });
-    const fontSize = Math.round(h * 1.02);
+    const fontSize = Math.round(h * 1.04);
 
     tctx.textAlign = "center";
     tctx.textBaseline = "middle";
@@ -287,7 +305,6 @@
       const data = tctx.getImageData(0, 0, w, h).data;
       const mask = new Uint8Array(w * h);
       for (let p = 0; p < w * h; p++) {
-        // Boost glyph alpha slightly for crisp luminous legibility on black
         const a = data[p * 4 + 3];
         mask[p] = a > 18 ? Math.min(255, Math.round(a * 1.25)) : 0;
       }
@@ -303,10 +320,8 @@
     canvas.width = Math.floor(vw * dpr);
     canvas.height = Math.floor(vh * dpr);
 
-    // Choose fine glyph cell size so we get a lush, high-density ASCII grid
-    // (~9,000-13,000 active letters, matching the crisp fine-grain look of the reel)
     const minDim = Math.min(canvas.width, canvas.height);
-    const targetCellH = clamp(Math.round(minDim / 165), 6, 8);
+    const targetCellH = clamp(Math.round(minDim / 170), 6, 8);
     const targetCellW = Math.max(4, Math.round(targetCellH * 0.66));
 
     if (targetCellW !== glyphW || targetCellH !== glyphH || glyphMasks.size === 0) {
@@ -332,8 +347,7 @@
     bBuf = new Uint8Array(cellCount);
     kindBuf = new Uint8Array(cellCount);
 
-    // Fit bouquet nicely with breathing room top and bottom
-    const aspectCell = glyphW / glyphH; // ~0.68
+    const aspectCell = glyphW / glyphH;
     const availH = rows * 0.44;
     const availW = (cols * 0.44) * aspectCell;
     const unit = Math.min(availH, availW);
@@ -350,7 +364,6 @@
     kindBuf.fill(0);
   }
 
-  // Write a shaded sample into the ASCII cell z-buffer
   function plotCell(col, row, z, light, r, g, b, kind) {
     if (col < 0 || col >= cols || row < 0 || row >= rows) return;
     const idx = row * cols + col;
@@ -364,17 +377,13 @@
     }
   }
 
-  // Rotate a 3D vector by yaw (Y), pitch (X), roll (Z)
   function rotate3(x, y, z, sinY, cosY, sinP, cosP, sinR, cosR, out) {
-    // Roll around Z
     const x1 = x * cosR - y * sinR;
     const y1 = x * sinR + y * cosR;
     const z1 = z;
-    // Pitch around X
     const y2 = y1 * cosP - z1 * sinP;
     const z2 = y1 * sinP + z1 * cosP;
     const x2 = x1;
-    // Yaw around Y
     out[0] = x2 * cosY + z2 * sinY;
     out[1] = y2;
     out[2] = -x2 * sinY + z2 * cosY;
@@ -384,19 +393,38 @@
   const tmpPos = [0, 0, 0];
   const tmpNrm = [0, 0, 0];
 
-  // Render a single slender curved green stem from bottom-center bundle to flower base
-  function renderStem(lily, t, stemProg, swayX, swayY) {
-    if (stemProg <= 0.001) return;
-
-    const baseX = lily.x * 0.05; // tightly bundled at bottom-center
+  // Evaluate a point on a lily's stem bezier curve
+  function evalStemPoint(lily, u, swayX, swayY, out) {
+    const baseX = lily.x * 0.05;
     const baseY = 1.06;
     const baseZ = -0.58 + lily.z * 0.15;
 
     const tipX = lily.x + swayX;
     const tipY = lily.y + swayY;
-    const tipZ = -0.42 + lily.z * 0.15; // Keep stems cleanly behind all lily heads
+    const tipZ = -0.44 + lily.z * 0.15;
 
-    // Quadratic bezier control point for natural organic stem arch
+    const ctrlX = (baseX + tipX) * 0.5 + lily.bendX * 0.65 + swayX * 0.45;
+    const ctrlY = baseY * 0.42 + tipY * 0.58;
+    const ctrlZ = (baseZ + tipZ) * 0.5 - 0.04;
+
+    const inv = 1 - u;
+    out[0] = inv * inv * baseX + 2 * inv * u * ctrlX + u * u * tipX;
+    out[1] = inv * inv * baseY + 2 * inv * u * ctrlY + u * u * tipY;
+    out[2] = inv * inv * baseZ + 2 * inv * u * ctrlZ + u * u * tipZ;
+  }
+
+  // Render slender curved green stem
+  function renderStem(lily, stemProg, swayX, swayY) {
+    if (stemProg <= 0.001) return;
+
+    const baseX = lily.x * 0.05;
+    const baseY = 1.06;
+    const baseZ = -0.58 + lily.z * 0.15;
+
+    const tipX = lily.x + swayX;
+    const tipY = lily.y + swayY;
+    const tipZ = -0.44 + lily.z * 0.15;
+
     const ctrlX = (baseX + tipX) * 0.5 + lily.bendX * 0.65 + swayX * 0.45;
     const ctrlY = baseY * 0.42 + tipY * 0.58;
     const ctrlZ = (baseZ + tipZ) * 0.5 - 0.04;
@@ -412,7 +440,6 @@
       const py = inv * inv * baseY + 2 * inv * u * ctrlY + u * u * tipY;
       const pz = inv * inv * baseZ + 2 * inv * u * ctrlZ + u * u * tipZ;
 
-      // Tangent for stem normal
       const tx = 2 * inv * (ctrlX - baseX) + 2 * u * (tipX - ctrlX);
       const ty = 2 * inv * (ctrlY - baseY) + 2 * u * (tipY - ctrlY);
       const tLen = Math.hypot(tx, ty) || 1;
@@ -421,12 +448,10 @@
 
       const cCenter = centerCol + px * scaleCol;
       const rCenter = centerRow + py * scaleRow;
+      const radiusCols = 1.05 - 0.30 * u;
 
-      // Slender stem radius (slightly thicker at bottom bundle, tapering up)
-      const radiusCols = 1.15 - 0.35 * u;
-
-      for (let off = -1.2; off <= 1.2; off += 0.55) {
-        const frac = off / 1.2;
+      for (let off = -1.1; off <= 1.1; off += 0.55) {
+        const frac = off / 1.1;
         const c = Math.round(cCenter + nx2 * off * radiusCols);
         const r = Math.round(rCenter + ny2 * off * radiusCols * 0.7);
         const nz = Math.sqrt(Math.max(0.05, 1 - frac * frac));
@@ -434,50 +459,80 @@
         const ny = ny2 * frac;
 
         const ndotl = Math.max(0, nx * KEY_LIGHT[0] + ny * KEY_LIGHT[1] + nz * KEY_LIGHT[2]);
-        // Slightly dimmer at very bottom so it fades naturally into the dark edge
         const bottomFade = smoothstep(0.0, 0.14, u);
         const lum = clamp((0.18 + 0.78 * ndotl) * (0.45 + 0.55 * bottomFade), 0.08, 0.96);
 
         sampleTheme(STEM_THEME, lum, tmpCol);
-        plotCell(
-          c,
-          r,
-          pz + nz * 0.02,
-          lum * 0.85,
-          tmpCol[0],
-          tmpCol[1],
-          tmpCol[2],
-          1
-        );
+        plotCell(c, r, pz + nz * 0.015, lum * 0.82, tmpCol[0], tmpCol[1], tmpCol[2], 1);
       }
     }
   }
 
-  // Render a single 3D 6-petal lily (smoothly transitioning from tight bud to full open star bloom)
+  // Render a slender arching lily leaf attached to a stem
+  function renderLeaf(leaf, lily, stemProg, swayX, swayY) {
+    const leafProg = smoothstep(leaf.u, Math.min(1.0, leaf.u + 0.35), stemProg);
+    if (leafProg <= 0.01) return;
+
+    evalStemPoint(lily, leaf.u, swayX, swayY, tmpPos);
+    const sx = tmpPos[0];
+    const sy = tmpPos[1];
+    const sz = tmpPos[2] - 0.04;
+
+    const len = leaf.len * leafProg;
+    const dir = leaf.dir;
+
+    const uSteps = 36;
+    const vSteps = 7;
+
+    for (let iu = 0; iu <= uSteps; iu++) {
+      const u = iu / uSteps;
+      // Graceful arching lanceolate lily leaf curve
+      const px = sx + dir * len * u * 0.95;
+      const py = sy - len * (0.42 * u - 0.62 * u * u) - leaf.arch * Math.sin(Math.PI * u);
+      const pz = sz - 0.04 * u;
+
+      // Tapered leaf blade width
+      const halfW = len * 0.13 * Math.sin(Math.PI * Math.pow(u, 0.78));
+
+      for (let iv = -vSteps; iv <= vSteps; iv++) {
+        const v = iv / vSteps;
+        const wx = px - dir * v * halfW * 0.35;
+        const wy = py + v * halfW;
+
+        const col = Math.round(centerCol + wx * scaleCol);
+        const row = Math.round(centerRow + wy * scaleRow);
+
+        // Subtle midrib crease lighting on leaf
+        const shade = clamp(0.28 + 0.45 * (1 - Math.abs(v)) + 0.18 * (1 - u), 0.12, 0.84);
+        sampleTheme(STEM_THEME, shade * 0.82, tmpCol);
+        plotCell(col, row, pz, shade * 0.72, tmpCol[0], tmpCol[1], tmpCol[2], 1);
+      }
+    }
+  }
+
+  // Render a botanical 3D 6-petal Stargazer lily
   function renderLily(lily, t, bloom, swayX, swayY) {
     if (bloom <= 0.001) return;
 
-    const theme = THEMES[lily.theme % THEMES.length];
+    const pal = PALETTES[lily.palette % PALETTES.length];
     const cx = lily.x + swayX;
     const cy = lily.y + swayY;
     const cz = lily.z;
 
-    // Gentle breeze rotation on the flower head itself
     const headSway = breeze(lily.x * 1.4, t + lily.phase);
-    const yaw = lily.yaw + headSway * 0.08;
-    const pitch = lily.pitch + headSway * 0.05;
-    const roll = lily.roll + headSway * 0.06;
+    const yaw = lily.yaw + headSway * 0.075;
+    const pitch = lily.pitch + headSway * 0.048;
+    const roll = lily.roll + headSway * 0.055;
 
     const sinY = Math.sin(yaw), cosY = Math.cos(yaw);
     const sinP = Math.sin(pitch), cosP = Math.cos(pitch);
     const sinR = Math.sin(roll), cosR = Math.cos(roll);
 
-    // Overall bud -> full bloom scale
     const openEased = smoothstep(0, 1, bloom);
     const size = lily.scale * (0.28 + 0.72 * openEased);
 
-    // 6 petals: 3 inner (odd), 3 outer (even)
-    const uSteps = 44;
+    // 6 distinct long lanceolate petals (3 inner slightly wider, 3 outer slightly narrower & behind)
+    const uSteps = 48;
     const vSteps = 22;
 
     for (let p = 0; p < 6; p++) {
@@ -486,56 +541,65 @@
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
 
-      // Inner petals sit slightly further forward and open slightly wider at full bloom
-      const openAngle = (isInner ? 0.16 : 0.10) + openEased * (isInner ? 1.24 : 1.18);
-      const petalLen = size * (isInner ? 1.0 : 0.96);
-      const maxHalfW = size * (isInner ? 0.30 : 0.27) * (0.52 + 0.48 * openEased);
-      const zOffset = isInner ? 0.014 : -0.012;
+      // Trumpet unfurl angle: closed teardrop bud -> gracefully recurved wide Stargazer petals
+      const openAngle = (isInner ? 0.14 : 0.10) + openEased * (isInner ? 1.28 : 1.22);
+      const petalLen = size * (isInner ? 1.18 : 1.12);
+      // Narrower petal aspect ratio so all 6 petals have crisp, dramatic V-gaps like real lilies!
+      const maxHalfW = petalLen * (isInner ? 0.245 : 0.215) * (0.48 + 0.52 * openEased);
+      const zOffset = isInner ? 0.016 : -0.016;
 
       for (let iu = 0; iu <= uSteps; iu++) {
         const u = iu / uSteps;
-        // Classic lily lanceolate petal profile: slender throat, graceful belly, pointed tip
-        const belly = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.74)), 0.88);
-        const halfW = maxHalfW * belly * (1 - 0.12 * u);
 
-        // Radial extension and graceful recurve at petal tip
-        const radial = u * petalLen * Math.sin(openAngle);
-        const forward =
-          u * petalLen * Math.cos(openAngle) -
-          Math.pow(u, 2.3) * petalLen * 0.38 * openEased +
+        // Authentic Oriental lily lanceolate petal contour:
+        // slender claw at throat, graceful belly around u~0.39, tapering to a sharp pointed lily tip!
+        const contour = Math.pow(u, 0.85) * Math.pow(1 - u, 1.35) * 4.35;
+        const halfW = maxHalfW * contour * 1.12;
+
+        // Trumpet-cupped base transitioning into a sweeping backward recurve at the petal tip
+        const radArch =
+          u * petalLen * Math.sin(openAngle * 0.84) +
+          0.11 * petalLen * openEased * Math.sin(Math.PI * u);
+        const fwdArch =
+          u * petalLen * Math.cos(openAngle * 0.84) -
+          0.54 * petalLen * openEased * Math.pow(u, 2.15) +
           zOffset;
 
-        // Tangent along u (approximate derivative for crisp 3D shading)
-        const dRad = petalLen * Math.sin(openAngle);
+        // Approximate derivatives along u for crisp 3D surface normals
+        const dRad =
+          petalLen * Math.sin(openAngle * 0.84) +
+          0.11 * Math.PI * petalLen * openEased * Math.cos(Math.PI * u);
         const dFwd =
-          petalLen * Math.cos(openAngle) -
-          2.3 * Math.pow(u, 1.3) * petalLen * 0.38 * openEased;
+          petalLen * Math.cos(openAngle * 0.84) -
+          0.54 * 2.15 * petalLen * openEased * Math.pow(u, 1.15);
 
         for (let iv = -vSteps; iv <= vSteps; iv++) {
           const v = iv / vSteps; // -1 .. 1 across width
+          const absV = Math.abs(v);
           const across = v * halfW;
 
-          // Cupping + central midrib crease (gives realistic lily petal light/shadow ridges)
-          const absV = Math.abs(v);
-          const cup = (1 - v * v) * 0.036 * size * (0.4 + 0.6 * openEased);
-          const midrib = -Math.exp(-absV * 9.0) * 0.016 * size;
-          const localZ = forward + cup + midrib;
+          // Subtle organic ruffled margin + central midrib groove (classic Stargazer lily)
+          const ruffle =
+            Math.sin(u * 14.0 + p * 2.3) * 0.014 * size * (v * v) * openEased;
+          const cup = (1 - v * v) * 0.030 * size * (0.45 + 0.55 * openEased);
+          const midrib = -Math.exp(-absV * 10.5) * 0.018 * size;
+          const localZ = fwdArch + cup + midrib + ruffle;
 
-          // Local 3D coordinates before flower rotation
-          const lx = radial * cosA - across * sinA;
-          const ly = radial * sinA + across * cosA;
+          const lx = radArch * cosA - across * sinA;
+          const ly = radArch * sinA + across * cosA;
           const lz = localZ;
 
-          // Local surface normal from cross(dP/du, dP/dv)
-          const dCupDv = -2 * v * 0.036 * size + (v >= 0 ? 1 : -1) * Math.exp(-absV * 9.0) * 0.09 * size;
-          // In petal frame: radial axis = (cosA, sinA, 0), across axis = (-sinA, cosA, 0)
+          // Surface normal
+          const dCupDv =
+            -2 * v * 0.030 * size +
+            (v >= 0 ? 1 : -1) * Math.exp(-absV * 10.5) * 0.11 * size;
           const nRad = -dFwd;
           const nAcr = -dCupDv * 3.8;
-          const nFwd = dRad;
+          const nFwd = Math.abs(dRad) + 0.06;
 
           const nlx = nRad * cosA - nAcr * sinA;
           const nly = nRad * sinA + nAcr * cosA;
-          const nlz = Math.abs(nFwd) + 0.08;
+          const nlz = nFwd;
           const nLen = Math.hypot(nlx, nly, nlz) || 1;
 
           rotate3(lx, ly, lz, sinY, cosY, sinP, cosP, sinR, cosR, tmpPos);
@@ -554,53 +618,86 @@
           const col = Math.round(centerCol + wx * scaleCol);
           const row = Math.round(centerRow + wy * scaleRow);
 
-          // Upper-left key light + warm glowing lily throat + delicate petal vein highlights
+          // --- Authentic Purplish Stargazer Botanical Color Pattern ---
+          // 1. Central deep-purple midrib stripe -> orchid body -> crisp white/lilac outer edge
+          const stripeMix = Math.exp(-absV * 5.2) * (1 - 0.35 * u);
+          const edgeMix = Math.max(
+            smoothstep(0.66, 0.94, absV),
+            smoothstep(0.80, 0.98, u) * 0.85
+          );
+
+          let pr = lerp(pal.body[0], pal.stripe[0], stripeMix);
+          let pg = lerp(pal.body[1], pal.stripe[1], stripeMix);
+          let pb = lerp(pal.body[2], pal.stripe[2], stripeMix);
+
+          pr = lerp(pr, pal.edge[0], edgeMix);
+          pg = lerp(pg, pal.edge[1], edgeMix);
+          pb = lerp(pb, pal.edge[2], edgeMix);
+
+          // 2. Fresh lime-green star throat right at the center base (signature real lily trait!)
+          const throatMask = Math.exp(-u * 6.8) * Math.exp(-absV * 2.4) * (0.55 + 0.45 * openEased);
+          pr = lerp(pr, pal.throat[0], throatMask);
+          pg = lerp(pg, pal.throat[1], throatMask);
+          pb = lerp(pb, pal.throat[2], throatMask);
+
+          // 3. Dark plum-burgundy Stargazer speckles/freckles on inner half of petal
+          let speckleDark = 0;
+          if (u > 0.14 && u < 0.64 && absV < 0.72) {
+            const sp1 = Math.sin(u * 68.0 + p * 7.3) * Math.cos(v * 34.0 + p * 4.1);
+            const sp2 = Math.sin(u * 96.0 - v * 28.0 + p * 3.7);
+            if (sp1 > 0.72 && sp2 > 0.25) {
+              speckleDark = 0.72;
+              pr = lerp(pr, pal.speckle[0], 0.78);
+              pg = lerp(pg, pal.speckle[1], 0.78);
+              pb = lerp(pb, pal.speckle[2], 0.78);
+            }
+          }
+
+          // 4. 3D directional lighting + luminous white-edge rim
           const ndotl = Math.max(
             0,
             tmpNrm[0] * KEY_LIGHT[0] + tmpNrm[1] * KEY_LIGHT[1] + tmpNrm[2] * KEY_LIGHT[2]
           );
 
-          const throatGlow = Math.exp(-u * 4.4) * (0.42 + 0.34 * openEased);
-          const edgeRim = Math.pow(absV, 3.0) * 0.14 * openEased;
-          const midribShine = Math.exp(-absV * 11.0) * (1 - u) * 0.22;
+          const shade = clamp(
+            0.44 + 0.70 * ndotl + edgeMix * 0.22 + throatMask * 0.16 - speckleDark * 0.35,
+            0.18,
+            1.22
+          );
 
-          // Subtle darker speckles/freckles near the throat (classic stargazer/orchid lily detail)
-          const speckle =
-            u > 0.16 && u < 0.56 && absV < 0.55
-              ? Math.sin(u * 62 + p * 7) * Math.cos(v * 34 + p * 5) > 0.86
-                ? -0.14
-                : 0
-              : 0;
+          const rr = clamp(Math.round(pr * shade), 0, 255);
+          const gg = clamp(Math.round(pg * shade), 0, 255);
+          const bb = clamp(Math.round(pb * shade), 0, 255);
 
-          const light = clamp(
-            throatGlow + 0.14 + 0.78 * ndotl + edgeRim + midribShine + speckle,
-            0.08,
+          // Luminance drives the ASCII density glyph
+          const lum = clamp(
+            (0.24 * rr + 0.60 * gg + 0.16 * bb) / 255 * 0.92 + 0.12 * ndotl,
+            0.10,
             1.0
           );
 
-          // Shift color hotter toward creamy-gold in the deep throat
-          const colorVal = clamp(light * 0.88 + throatGlow * 0.42, 0.06, 1.0);
-          sampleTheme(theme, colorVal, tmpCol);
-
-          plotCell(col, row, wz, light, tmpCol[0], tmpCol[1], tmpCol[2], 2);
+          plotCell(col, row, wz, lum, rr, gg, bb, 2);
         }
       }
     }
 
-    // Glowing stamens & golden anthers in the center once the lily begins opening
-    if (openEased > 0.28) {
-      const stamenAlpha = smoothstep(0.28, 0.85, openEased);
-      const stamenLen = size * 0.42 * stamenAlpha;
+    // Prominent arching lily stamens with elongated dark rust-red / burgundy-amber anthers
+    if (openEased > 0.24) {
+      const stamenAlpha = smoothstep(0.24, 0.82, openEased);
+      const stamenLen = size * 0.56 * stamenAlpha;
 
+      // 6 slender arching filaments + elongated bold anthers
       for (let s = 0; s < 6; s++) {
-        const ang = (s * Math.PI) / 3 + 0.28 + lily.phase * 0.25;
+        const ang = (s * Math.PI) / 3 + 0.32 + lily.phase * 0.25;
         const cosA = Math.cos(ang);
         const sinA = Math.sin(ang);
 
-        for (let k = 0; k <= 12; k++) {
-          const u = k / 12;
-          const rad = u * stamenLen * 0.62;
-          const fwd = u * stamenLen * 0.82 + 0.04 * size;
+        for (let k = 0; k <= 18; k++) {
+          const u = k / 18;
+          // Graceful upward/outward filament curve
+          const rad = stamenLen * (0.56 * u + 0.12 * Math.sin(Math.PI * u));
+          const fwd = stamenLen * (0.78 * u - 0.12 * u * u) + 0.03 * size;
+
           const lx = rad * cosA;
           const ly = rad * sinA;
           const lz = fwd;
@@ -609,19 +706,43 @@
           const col = Math.round(centerCol + (cx + tmpPos[0]) * scaleCol);
           const row = Math.round(centerRow + (cy + tmpPos[1]) * scaleRow);
 
-          const isAnther = k >= 10;
-          const light = isAnther ? 1.0 : 0.78 + 0.18 * u;
-          const r = isAnther ? 255 : 255;
-          const g = isAnther ? 244 : 230;
-          const b = isAnther ? 190 : 210;
-
-          plotCell(col, row, cz + tmpPos[2] + 0.025, light, r, g, b, 3);
+          const isAnther = k >= 14;
+          if (isAnther) {
+            // Bold elongated copper-burgundy pollen anther (just like photos 1, 2, 3!)
+            plotCell(col, row, cz + tmpPos[2] + 0.04, 0.95, 226, 72, 46, 3);
+            plotCell(col + 1, row, cz + tmpPos[2] + 0.038, 0.86, 178, 42, 32, 3);
+          } else {
+            // Slender pale lime-cream filament
+            const lum = 0.72 + 0.20 * u;
+            plotCell(col, row, cz + tmpPos[2] + 0.035, lum, 212, 240, 172, 3);
+          }
         }
+      }
+
+      // Central pistil (slightly longer than stamens, pale green with soft plum stigma tip)
+      for (let k = 0; k <= 16; k++) {
+        const u = k / 16;
+        const fwd = stamenLen * 0.92 * u + 0.03 * size;
+        const lx = 0.04 * stamenLen * u;
+        const ly = -0.06 * stamenLen * u;
+        rotate3(lx, ly, fwd, sinY, cosY, sinP, cosP, sinR, cosR, tmpPos);
+        const col = Math.round(centerCol + (cx + tmpPos[0]) * scaleCol);
+        const row = Math.round(centerRow + (cy + tmpPos[1]) * scaleRow);
+        const isStigma = k >= 14;
+        plotCell(
+          col,
+          row,
+          cz + tmpPos[2] + 0.042,
+          isStigma ? 0.92 : 0.76,
+          isStigma ? 210 : 184,
+          isStigma ? 148 : 234,
+          isStigma ? 228 : 148,
+          3
+        );
       }
     }
   }
 
-  // Blit a single glyph from the alpha mask atlas into sheetPixels
   function blitGlyph(col, row, ch, r, g, b) {
     const mask = glyphMasks.get(ch);
     if (!mask) return;
@@ -658,30 +779,43 @@
 
     clearBuffers();
 
-    // 1. Render all 11 stems + 11 lilies into the 3D ASCII z-buffer
+    const stemProgs = new Float32Array(LILIES.length);
+    const swayXs = new Float32Array(LILIES.length);
+    const swayYs = new Float32Array(LILIES.length);
+
+    // 1. Render all 11 stems + 11 Stargazer lilies into the 3D ASCII z-buffer
     for (let i = 0; i < LILIES.length; i++) {
       const lily = LILIES[i];
       const stemProg = smoothstep(lily.stemStart, lily.stemStart + lily.stemDur, t);
       const bloomProg = smoothstep(lily.bloomStart, lily.bloomStart + lily.bloomDur, t);
 
-      // Height-weighted breeze sway (anchored at bottom bundle, freer at top)
       const heightFactor = clamp((1.06 - lily.y) * 0.55, 0.15, 1.0);
       const wind = breeze(lily.x * 0.85, t);
-      const swayX = wind * 0.048 * heightFactor;
-      const swayY = Math.abs(wind) * 0.012 * heightFactor;
+      const swayX = wind * 0.045 * heightFactor;
+      const swayY = Math.abs(wind) * 0.011 * heightFactor;
 
-      renderStem(lily, t, stemProg, swayX, swayY);
+      stemProgs[i] = stemProg;
+      swayXs[i] = swayX;
+      swayYs[i] = swayY;
+
+      renderStem(lily, stemProg, swayX, swayY);
       renderLily(lily, t, bloomProg, swayX, swayY);
     }
 
-    // 2. Clear pixel buffer to pure pitch black (#000000)
+    // 1b. Render arching green lily leaves along the stems
+    for (let l = 0; l < LEAVES.length; l++) {
+      const leaf = LEAVES[l];
+      const idx = leaf.stemIdx;
+      renderLeaf(leaf, LILIES[idx], stemProgs[idx], swayXs[idx], swayYs[idx]);
+    }
+
+    // 2. Clear pixel buffer to pure pitch black
     sheetPixels.fill(0);
-    // Set alpha to 255 for opaque black canvas
     for (let p = 3; p < sheetPixels.length; p += 4) {
       sheetPixels[p] = 255;
     }
 
-    // 3. Edge detection + ASCII density mapping + shimmer wave (matches AsciiWall.java)
+    // 3. Edge detection + ASCII density mapping + shimmer wave
     let activeLetters = 0;
     const uniqueColours = new Set();
     const rampLen = RAMP.length - 1;
@@ -694,17 +828,15 @@
 
         activeLetters++;
 
-        // Shimmer wave across ASCII cells
-        const shim = 0.90 + 0.10 * Math.sin(t * 0.8 + i * 0.0736);
-        const lum = clamp(lightBuf[i] * shim, 0.05, 1.0);
+        const shim = 0.92 + 0.08 * Math.sin(t * 0.8 + i * 0.0736);
+        const lum = clamp(lightBuf[i] * shim, 0.06, 1.0);
 
-        // Finite-difference directional edge strokes
         const across = lightBuf[i + 1] - lightBuf[i - 1];
         const down = lightBuf[i + cols] - lightBuf[i - cols];
         const gradMag = Math.abs(across) + Math.abs(down);
 
         let ch;
-        if (gradMag > 0.42 && kindBuf[i] !== 3) {
+        if (gradMag > 0.44 && kindBuf[i] !== 3) {
           const ang = Math.atan2(down, across);
           const absA = Math.abs(ang);
           if (absA < 0.39 || absA > 2.75) {
@@ -725,17 +857,14 @@
         const g = clamp(Math.round(gBuf[i] * shim), 0, 255);
         const b = clamp(Math.round(bBuf[i] * shim), 0, 255);
 
-        // Quantize slightly when counting unique colours (matches the reel's ~2,000 colours readout)
         uniqueColours.add(((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2));
-
         blitGlyph(col, row, ch, r, g, b);
       }
     }
 
     sheetCtx.putImageData(sheetImg, 0, 0);
 
-    // 4. Composite passes onto display canvas:
-    //    Pass A: Pitch black base
+    // 4. Composite passes onto display canvas
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -743,16 +872,15 @@
     const drawX = Math.floor((canvas.width - sheetCanvas.width) * 0.5);
     const drawY = Math.floor((canvas.height - sheetCanvas.height) * 0.5);
 
-    //    Pass B: Downsampled soft bloom haze (outer purplish glow)
     hazeCtx.clearRect(0, 0, hazeCanvas.width, hazeCanvas.height);
     hazeCtx.drawImage(sheetCanvas, 0, 0, hazeCanvas.width, hazeCanvas.height);
 
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
 
-    // Subtle wide horizontal atmospheric streak (like the faint horizontal glow in the reel)
-    ctx.filter = "blur(28px)";
-    ctx.globalAlpha = 0.42;
+    // Wide atmospheric purple glow
+    ctx.filter = "blur(26px)";
+    ctx.globalAlpha = 0.36;
     ctx.drawImage(
       hazeCanvas,
       drawX - sheetCanvas.width * 0.08,
@@ -761,17 +889,17 @@
       sheetCanvas.height
     );
 
-    // Tighter luminous petal bloom halo
-    ctx.filter = "blur(11px)";
-    ctx.globalAlpha = 0.72;
+    // Tighter petal bloom halo
+    ctx.filter = "blur(10px)";
+    ctx.globalAlpha = 0.58;
     ctx.drawImage(hazeCanvas, drawX, drawY, sheetCanvas.width, sheetCanvas.height);
 
-    //    Pass C: Crisp glowing ASCII sheet on top
+    // Crisp glowing ASCII sheet
     ctx.filter = "none";
     ctx.globalAlpha = 1.0;
     ctx.drawImage(sheetCanvas, drawX, drawY);
 
-    //    Pass D: Subtle horizontal scanline shimmer across the dark canvas
+    // Subtle horizontal scanline texture
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = "rgba(0, 0, 0, 0.12)";
     for (let y = 0; y < canvas.height; y += 4) {
@@ -779,7 +907,6 @@
     }
     ctx.restore();
 
-    // Update HUD stats
     lettersEl.textContent = activeLetters.toLocaleString();
     coloursEl.textContent = uniqueColours.size.toLocaleString();
   }
