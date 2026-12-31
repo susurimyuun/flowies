@@ -10,8 +10,8 @@ html,
 body {
   width: 100%;
   height: 100%;
-  background: #000000;
-  color: #b79ec9;
+  background: #14061d;
+  color: #c8a8de;
   overflow: hidden;
   font-family: ui-monospace, "JetBrains Mono", "Fira Code", "SFMono-Regular", Menlo, Consolas, monospace;
   -webkit-font-smoothing: antialiased;
@@ -23,7 +23,13 @@ body {
   width: 100vw;
   height: 100vh;
   height: 100dvh;
-  background: #000000;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    #35123d 0%,
+    #230b2c 42%,
+    #13051b 78%,
+    #0a0310 100%
+  );
   display: flex;
   align-items: center;
   justify-content: center;
@@ -40,8 +46,8 @@ body {
     to bottom,
     transparent 0px,
     transparent 3px,
-    rgba(0, 0, 0, 0.14) 3px,
-    rgba(0, 0, 0, 0.14) 4px
+    rgba(0, 0, 0, 0.12) 3px,
+    rgba(0, 0, 0, 0.12) 4px
   );
 }
 
@@ -49,55 +55,160 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  background: #000000;
+  background: transparent;
 }
 
+/* --- Bendy arched pop-up greeting --- */
 .greeting-overlay {
   position: fixed;
-  top: max(22px, env(safe-area-inset-top));
+  top: max(6px, env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
   z-index: 11;
-  text-align: center;
   pointer-events: none;
-  width: min(92vw, 720px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  width: min(94vw, 680px);
+  transition: opacity 0.45s ease;
 }
 
 .greeting-overlay.is-hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.bendy-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
   opacity: 0;
-  transform: translate(-50%, -10px);
+  transform-origin: 50% 80%;
+  transform: translateY(28px) scale(0.72);
+  filter: drop-shadow(0 0 12px rgba(238, 162, 255, 0.8))
+    drop-shadow(0 0 28px rgba(210, 90, 224, 0.55));
 }
 
-.greeting-text {
-  font-size: clamp(20px, 3.6vw, 34px);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: #f6eaff;
-  text-shadow:
-    0 0 10px rgba(232, 168, 255, 0.85),
-    0 0 24px rgba(180, 88, 245, 0.65),
-    0 0 42px rgba(245, 214, 158, 0.42);
-  animation: greetingGlow 3.6s ease-in-out infinite alternate;
+.greeting-overlay.is-popped .bendy-svg {
+  animation:
+    bendyPopUp 0.95s cubic-bezier(0.22, 1.38, 0.36, 1) forwards,
+    bendyFloat 4.2s ease-in-out 0.95s infinite alternate;
 }
 
-@keyframes greetingGlow {
+.bendy-text {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  fill: url(#greeting-grad);
+  font-family: ui-monospace, "JetBrains Mono", "Fira Code", Consolas, monospace;
+}
+
+@keyframes bendyPopUp {
   0% {
-    opacity: 0.88;
-    text-shadow:
-      0 0 8px rgba(232, 168, 255, 0.78),
-      0 0 20px rgba(180, 88, 245, 0.55),
-      0 0 36px rgba(245, 214, 158, 0.35);
+    opacity: 0;
+    transform: translateY(34px) scale(0.68) rotate(-2deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.05) rotate(0.8deg);
   }
   100% {
     opacity: 1;
-    text-shadow:
-      0 0 14px rgba(246, 224, 255, 0.95),
-      0 0 30px rgba(200, 108, 255, 0.80),
-      0 0 54px rgba(252, 226, 174, 0.55);
+    transform: translateY(0px) scale(1) rotate(0deg);
   }
 }
 
+@keyframes bendyFloat {
+  0% {
+    transform: translateY(0px) rotate(-0.8deg) scale(1);
+    filter: drop-shadow(0 0 10px rgba(238, 162, 255, 0.75))
+      drop-shadow(0 0 24px rgba(210, 90, 224, 0.5));
+  }
+  100% {
+    transform: translateY(-5px) rotate(0.8deg) scale(1.015);
+    filter: drop-shadow(0 0 16px rgba(255, 206, 250, 0.95))
+      drop-shadow(0 0 34px rgba(232, 112, 240, 0.72));
+  }
+}
+
+/* --- Character doodles layer --- */
+.doodles-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.doodles-layer.is-hidden {
+  opacity: 0 !important;
+}
+
+.doodle {
+  position: fixed;
+  opacity: 0;
+  transform: translateY(22px) scale(0.75);
+  filter: drop-shadow(0 0 10px rgba(226, 152, 255, 0.55));
+}
+
+.doodles-layer.is-popped .doodle {
+  animation:
+    doodlePop 0.85s cubic-bezier(0.22, 1.35, 0.36, 1) var(--pop-delay, 2.8s) forwards,
+    doodleBob 3.8s ease-in-out calc(var(--pop-delay, 2.8s) + 0.85s + var(--float-delay, 0s)) infinite alternate;
+}
+
+.doodle-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.doodle-tsukki {
+  left: max(18px, 4vw);
+  top: 20%;
+  width: clamp(92px, 12vw, 148px);
+}
+
+.doodle-yuji {
+  right: max(18px, 4vw);
+  top: 20%;
+  width: clamp(92px, 12vw, 148px);
+}
+
+.doodle-chiikawa {
+  left: max(16px, 3.2vw);
+  bottom: 13%;
+  width: clamp(118px, 15vw, 184px);
+}
+
+.doodle-usagi {
+  right: max(20px, 4.2vw);
+  bottom: 14%;
+  width: clamp(88px, 11vw, 134px);
+}
+
+@keyframes doodlePop {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.72) rotate(-4deg);
+  }
+  65% {
+    opacity: 0.96;
+    transform: translateY(-5px) scale(1.06) rotate(2deg);
+  }
+  100% {
+    opacity: 0.92;
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes doodleBob {
+  0% {
+    transform: translateY(0px) rotate(-1.6deg);
+  }
+  100% {
+    transform: translateY(-7px) rotate(1.6deg);
+  }
+}
+
+/* --- HUD & controls --- */
 .hud {
   position: fixed;
   z-index: 10;
@@ -113,7 +224,7 @@ body {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: rgba(196, 152, 224, 0.72);
+  color: rgba(220, 174, 242, 0.75);
   font-variant-numeric: tabular-nums;
 }
 
@@ -121,18 +232,18 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #d85aff;
-  box-shadow: 0 0 8px rgba(216, 90, 255, 0.85);
+  background: #f06eff;
+  box-shadow: 0 0 8px rgba(240, 110, 255, 0.85);
 }
 
 .hud-bottom-left {
   bottom: max(16px, env(safe-area-inset-bottom));
   left: max(18px, env(safe-area-inset-left));
-  color: rgba(168, 146, 184, 0.56);
+  color: rgba(196, 166, 214, 0.62);
 }
 
 .hud-title {
-  color: rgba(198, 174, 218, 0.72);
+  color: rgba(224, 194, 242, 0.78);
   margin-bottom: 2px;
 }
 
@@ -145,7 +256,7 @@ body {
 
 .hud-stats strong {
   font-weight: 500;
-  color: rgba(214, 188, 236, 0.72);
+  color: rgba(236, 208, 252, 0.8);
 }
 
 .stat-gap {
@@ -164,9 +275,9 @@ body {
 }
 
 .ctrl-btn {
-  background: rgba(34, 14, 52, 0.52);
-  border: 1px solid rgba(186, 128, 235, 0.28);
-  color: rgba(220, 192, 245, 0.78);
+  background: rgba(48, 16, 66, 0.58);
+  border: 1px solid rgba(214, 146, 245, 0.34);
+  color: rgba(236, 206, 252, 0.84);
   font-family: inherit;
   font-size: 11px;
   letter-spacing: 0.04em;
@@ -175,14 +286,30 @@ body {
   cursor: pointer;
   backdrop-filter: blur(6px);
   transition: opacity 0.25s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  opacity: 0.65;
+  opacity: 0.72;
 }
 
 .ctrl-btn:hover,
 .ctrl-btn:focus-visible {
   opacity: 1;
-  background: rgba(68, 26, 108, 0.78);
-  border-color: rgba(224, 172, 255, 0.65);
-  color: #f8eeff;
+  background: rgba(84, 28, 118, 0.82);
+  border-color: rgba(242, 184, 255, 0.75);
+  color: #fff2ff;
   outline: none;
+}
+
+@media (max-width: 720px) {
+  .doodle-tsukki,
+  .doodle-yuji {
+    top: 14%;
+    width: 82px;
+  }
+  .doodle-chiikawa {
+    bottom: 10%;
+    width: 106px;
+  }
+  .doodle-usagi {
+    bottom: 11%;
+    width: 76px;
+  }
 }

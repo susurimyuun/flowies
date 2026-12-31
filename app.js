@@ -9,8 +9,11 @@
   const replayBtn = document.getElementById("replay-btn");
   const toggleModeBtn = document.getElementById("toggle-mode-btn");
   const greetingOverlay = document.getElementById("greeting-overlay");
+  const doodlesLayer = document.getElementById("doodles-layer");
 
   let flowersOnlyMode = false;
+  let greetingPopped = false;
+  let bgGrad = null;
 
   // Lightweight New Year particle system (ambient stardust + gentle celebratory sparkle bursts)
   const PARTICLE_COLORS = [
@@ -656,7 +659,21 @@
     scaleRow = unit;
     scaleCol = unit / aspectCell;
     centerCol = cols * 0.5;
-    centerRow = rows * 0.525;
+    centerRow = rows * 0.545;
+
+    // Cache soft purple-pinkish twilight radial gradient background
+    bgGrad = ctx.createRadialGradient(
+      canvas.width * 0.5,
+      canvas.height * 0.48,
+      Math.min(canvas.width, canvas.height) * 0.04,
+      canvas.width * 0.5,
+      canvas.height * 0.5,
+      Math.max(canvas.width, canvas.height) * 0.72
+    );
+    bgGrad.addColorStop(0.0, "#3a1242");
+    bgGrad.addColorStop(0.38, "#250b30");
+    bgGrad.addColorStop(0.75, "#14051d");
+    bgGrad.addColorStop(1.0, "#0a0210");
 
     buildPotCache();
   }
@@ -1156,9 +1173,9 @@
 
     sheetCtx.putImageData(sheetImg, 0, 0);
 
-    // 4. Fast GPU-friendly compositing (multi-mip bilinear bloom, zero ctx.filter blur!)
+    // 4. Fast GPU-friendly compositing (purple-pinkish twilight bg + multi-mip bilinear bloom)
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#000000";
+    ctx.fillStyle = bgGrad || "#1a0724";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     const drawX = ((canvas.width - sheetCanvas.width) * 0.5) | 0;
@@ -1170,8 +1187,8 @@
 
     ctx.globalCompositeOperation = "lighter";
 
-    // Wide atmospheric purple aura (1/20 mip upscaled smoothly)
-    ctx.globalAlpha = 0.34;
+    // Wide atmospheric purple-pink aura (1/20 mip upscaled smoothly)
+    ctx.globalAlpha = 0.36;
     ctx.drawImage(
       bloomWideCanvas,
       drawX - sheetCanvas.width * 0.05,
@@ -1181,16 +1198,23 @@
     );
 
     // Tighter petal bloom halo (1/8 mip upscaled smoothly)
-    ctx.globalAlpha = 0.50;
+    ctx.globalAlpha = 0.52;
     ctx.drawImage(bloomMidCanvas, drawX, drawY, sheetCanvas.width, sheetCanvas.height);
 
     const dt = clamp((now - lastParticleTick) * 0.001, 0.001, 0.1);
     lastParticleTick = now;
 
-    // Crisp glowing ASCII sheet on top
+    // Crisp glowing ASCII sheet on top (pure black pixels become transparent under "lighter"!)
     ctx.globalAlpha = 1.0;
     ctx.drawImage(sheetCanvas, drawX, drawY);
     ctx.globalCompositeOperation = "source-over";
+
+    // Trigger bendy greeting & character doodles pop-up as the lilies begin blooming (~2.0s)
+    if (!greetingPopped && t >= 2.0) {
+      greetingPopped = true;
+      greetingOverlay.classList.add("is-popped");
+      doodlesLayer.classList.add("is-popped");
+    }
 
     // New Year celebratory sparkles & firework bursts (hidden in flowers-only mode)
     drawParticles(t, dt);
@@ -1203,15 +1227,25 @@
     }
   }
 
+  function resetPopAnimations() {
+    greetingPopped = false;
+    greetingOverlay.classList.remove("is-popped");
+    doodlesLayer.classList.remove("is-popped");
+    // Force reflow so CSS pop-up keyframes replay cleanly from the start
+    void greetingOverlay.offsetWidth;
+  }
+
   replayBtn.addEventListener("click", () => {
     startTime = performance.now();
-    nextBurstTime = 0.6;
+    nextBurstTime = 2.0;
     burstParticles.length = 0;
+    resetPopAnimations();
   });
 
   toggleModeBtn.addEventListener("click", () => {
     flowersOnlyMode = !flowersOnlyMode;
     greetingOverlay.classList.toggle("is-hidden", flowersOnlyMode);
+    doodlesLayer.classList.toggle("is-hidden", flowersOnlyMode);
     toggleModeBtn.setAttribute("aria-pressed", String(flowersOnlyMode));
     toggleModeBtn.textContent = flowersOnlyMode ? "✦ show greeting" : "✦ flowers only";
     if (flowersOnlyMode) {

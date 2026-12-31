@@ -11,9 +11,161 @@
   <main class="stage" aria-label="11 Purple ASCII Lilies Animation">
     <canvas id="ascii-canvas"></canvas>
 
+    <!-- Bendy arched pop-up greeting (animates in as the lilies bloom) -->
     <header id="greeting-overlay" class="greeting-overlay" aria-live="polite">
-      <h1 class="greeting-text">happy new year nadia</h1>
+      <svg class="bendy-svg" viewBox="0 0 760 155" role="img" aria-label="happy new year nadia">
+        <defs>
+          <path id="greeting-arc" d="M 45,126 Q 380,14 715,126" fill="none" />
+          <linearGradient id="greeting-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffd4f4" />
+            <stop offset="50%" stop-color="#fff4ff" />
+            <stop offset="100%" stop-color="#ffe5b8" />
+          </linearGradient>
+        </defs>
+        <text class="bendy-text">
+          <textPath href="#greeting-arc" startOffset="50%" text-anchor="middle">
+            happy new year nadia
+          </textPath>
+        </text>
+      </svg>
     </header>
+
+    <!-- Cute hand-drawn style character doodles (hidden in flowers-only mode) -->
+    <div id="doodles-layer" class="doodles-layer" aria-hidden="true">
+
+      <!-- Upper-left: Tsukishima Kei doodle -->
+      <figure class="doodle doodle-tsukki" style="--pop-delay: 0.6s; --float-delay: 0s;">
+        <svg viewBox="0 0 150 165" class="doodle-svg">
+          <!-- Soft glow backdrop -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Shoulders & #11 jersey collar -->
+            <path d="M 42,144 Q 52,126 75,126 Q 98,126 108,144" stroke="#e8c8ff" stroke-width="2.6" fill="rgba(42,16,58,0.45)" />
+            <path d="M 62,127 L 75,138 L 88,127" stroke="#ffb8e6" stroke-width="2.2" />
+            <!-- Headphones resting around neck -->
+            <ellipse cx="55" cy="127" rx="8" ry="11" stroke="#ffd8a8" stroke-width="2.4" fill="rgba(255,216,168,0.16)" />
+            <ellipse cx="95" cy="127" rx="8" ry="11" stroke="#ffd8a8" stroke-width="2.4" fill="rgba(255,216,168,0.16)" />
+            <path d="M 62,132 Q 75,142 88,132" stroke="#ffd8a8" stroke-width="2" />
+            <!-- Neck -->
+            <path d="M 67,114 L 67,127 M 83,114 L 83,127" stroke="#f7e6ff" stroke-width="2.4" />
+            <!-- Face oval -->
+            <path d="M 49,68 Q 47,108 75,116 Q 103,108 101,68" stroke="#f7e6ff" stroke-width="2.6" fill="rgba(34,14,48,0.5)" />
+            <!-- Tsukki's sleek parted blond hair -->
+            <path d="M 46,74 Q 40,46 58,34 Q 78,24 98,38 Q 112,50 104,74 Q 98,58 88,52 L 84,66 L 76,50 L 66,68 L 58,54 Q 51,62 46,74 Z" stroke="#ffe5a3" stroke-width="2.6" fill="rgba(255,229,163,0.16)" />
+            <!-- Signature rectangular glasses -->
+            <rect x="53" y="75" width="18" height="11" rx="2.5" stroke="#fff2ff" stroke-width="2.2" fill="rgba(232,190,255,0.14)" />
+            <rect x="79" y="75" width="18" height="11" rx="2.5" stroke="#fff2ff" stroke-width="2.2" fill="rgba(232,190,255,0.14)" />
+            <path d="M 71,80 L 79,80 M 49,79 L 53,79 M 97,79 L 101,79" stroke="#fff2ff" stroke-width="2" />
+            <!-- Cool unbothered eyes & eyebrows -->
+            <path d="M 55,70 L 69,71 M 81,71 L 95,70" stroke="#ffe5a3" stroke-width="2" />
+            <circle cx="62" cy="81" r="2" fill="#ffe5a3" />
+            <circle cx="88" cy="81" r="2" fill="#ffe5a3" />
+            <!-- Slight cool smirk -->
+            <path d="M 69,99 Q 76,102 84,96" stroke="#f7e6ff" stroke-width="2.2" />
+            <!-- Mini volleyball & #11 doodle -->
+            <circle cx="122" cy="48" r="11" stroke="#ffd8f4" stroke-width="2" fill="rgba(255,216,244,0.1)" />
+            <path d="M 113,44 Q 122,48 131,44 M 118,38 Q 123,48 119,58 M 126,38 Q 122,48 128,56" stroke="#ffd8f4" stroke-width="1.5" />
+            <text x="75" y="159" text-anchor="middle" fill="#f3d4ff" font-size="11" font-family="monospace" letter-spacing="1">tsukki #11</text>
+          </g>
+        </svg>
+      </figure>
+
+      <!-- Upper-right: Yuji Itadori doodle -->
+      <figure class="doodle doodle-yuji" style="--pop-delay: 0.95s; --float-delay: -1.1s;">
+        <svg viewBox="0 0 150 165" class="doodle-svg">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Jujutsu High jacket & iconic red hoodie collar -->
+            <path d="M 40,144 Q 50,126 75,126 Q 100,126 110,144" stroke="#d8b8ff" stroke-width="2.6" fill="rgba(42,16,58,0.45)" />
+            <path d="M 52,126 Q 60,118 75,122 Q 90,118 98,126 Q 88,136 75,134 Q 62,136 52,126 Z" stroke="#ff82a9" stroke-width="2.5" fill="rgba(255,112,158,0.22)" />
+            <!-- Neck -->
+            <path d="M 67,114 L 67,125 M 83,114 L 83,125" stroke="#f7e6ff" stroke-width="2.4" />
+            <!-- Face -->
+            <path d="M 50,70 Q 48,108 75,116 Q 102,108 100,70" stroke="#f7e6ff" stroke-width="2.6" fill="rgba(34,14,48,0.5)" />
+            <!-- Undercut dark sides + Yuji's spiky coral-pink hair -->
+            <path d="M 48,74 L 46,60 L 53,55 L 47,44 L 60,44 L 64,29 L 76,40 L 88,28 L 92,44 L 105,45 L 98,56 L 104,63 L 101,74 Q 93,58 84,64 L 77,54 L 67,65 Q 57,58 48,74 Z" stroke="#ff9ec8" stroke-width="2.6" fill="rgba(255,158,200,0.2)" />
+            <!-- Cheerful warm eyes -->
+            <path d="M 57,72 Q 62,68 68,72 M 82,72 Q 88,68 93,72" stroke="#ff9ec8" stroke-width="2" />
+            <circle cx="62" cy="81" r="2.6" fill="#fff2ff" />
+            <circle cx="88" cy="81" r="2.6" fill="#fff2ff" />
+            <!-- Iconic tiny curved marks under eyes -->
+            <path d="M 58,89 Q 62,92 66,89 M 84,89 Q 88,92 92,89" stroke="#ff82a9" stroke-width="1.8" />
+            <!-- Big bright grin -->
+            <path d="M 64,96 Q 75,108 86,96 Z" stroke="#fff2ff" stroke-width="2.2" fill="rgba(255,180,210,0.22)" />
+            <!-- Cute energy sparkle beside him -->
+            <path d="M 26,46 L 26,60 M 19,53 L 33,53 M 22,49 L 30,57 M 30,49 L 22,57" stroke="#ffd8a8" stroke-width="1.8" />
+            <text x="75" y="159" text-anchor="middle" fill="#ffcce8" font-size="11" font-family="monospace" letter-spacing="1">yuji</text>
+          </g>
+        </svg>
+      </figure>
+
+      <!-- Lower-left: Chiikawa & Hachiware duo doodle -->
+      <figure class="doodle doodle-chiikawa" style="--pop-delay: 1.3s; --float-delay: -0.6s;">
+        <svg viewBox="0 0 185 130" class="doodle-svg">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- CHIIKAWA (left) -->
+            <!-- Round bear ears -->
+            <circle cx="34" cy="40" r="10" stroke="#fff2ff" stroke-width="2.6" fill="rgba(255,242,255,0.14)" />
+            <circle cx="74" cy="40" r="10" stroke="#fff2ff" stroke-width="2.6" fill="rgba(255,242,255,0.14)" />
+            <!-- Chubby round body -->
+            <path d="M 24,78 Q 22,38 54,38 Q 86,38 84,78 Q 86,104 54,104 Q 22,104 24,78 Z" stroke="#fff2ff" stroke-width="2.6" fill="rgba(255,242,255,0.14)" />
+            <!-- Tiny waving arms & feet -->
+            <path d="M 24,76 Q 13,68 18,62 M 84,76 Q 94,68 89,62" stroke="#fff2ff" stroke-width="2.4" />
+            <path d="M 41,104 L 41,110 M 67,104 L 67,110" stroke="#fff2ff" stroke-width="2.6" />
+            <!-- Chiikawa face: dot eyes, rosy blush, tiny ω mouth -->
+            <circle cx="43" cy="65" r="2.6" fill="#fff2ff" />
+            <circle cx="65" cy="65" r="2.6" fill="#fff2ff" />
+            <ellipse cx="35" cy="72" rx="4.5" ry="2.5" fill="rgba(255,138,196,0.65)" />
+            <ellipse cx="73" cy="72" rx="4.5" ry="2.5" fill="rgba(255,138,196,0.65)" />
+            <path d="M 49,72 Q 51.5,76 54,72 Q 56.5,76 59,72" stroke="#fff2ff" stroke-width="2" />
+
+            <!-- HACHIWARE (right) -->
+            <!-- Pointed cat ears -->
+            <path d="M 110,48 L 106,28 L 124,40" stroke="#c8dcff" stroke-width="2.6" fill="rgba(164,196,255,0.18)" />
+            <path d="M 160,48 L 164,28 L 146,40" stroke="#c8dcff" stroke-width="2.6" fill="rgba(164,196,255,0.18)" />
+            <!-- Chubby round body -->
+            <path d="M 105,78 Q 103,38 135,38 Q 167,38 165,78 Q 167,104 135,104 Q 103,104 105,78 Z" stroke="#fff2ff" stroke-width="2.6" fill="rgba(255,242,255,0.14)" />
+            <!-- Hachiware's signature parted blue-lavender bangs -->
+            <path d="M 108,56 Q 124,48 135,40 Q 146,48 162,56 Q 158,38 135,38 Q 112,38 108,56 Z" stroke="#b8d0ff" stroke-width="2.2" fill="rgba(156,190,255,0.28)" />
+            <!-- Tiny arms & feet -->
+            <path d="M 105,76 Q 97,72 100,66 M 165,76 Q 175,68 170,62" stroke="#fff2ff" stroke-width="2.4" />
+            <path d="M 122,104 L 122,110 M 148,104 L 148,110" stroke="#fff2ff" stroke-width="2.6" />
+            <!-- Hachiware happy face -->
+            <circle cx="124" cy="66" r="2.6" fill="#fff2ff" />
+            <circle cx="146" cy="66" r="2.6" fill="#fff2ff" />
+            <ellipse cx="116" cy="73" rx="4.5" ry="2.5" fill="rgba(255,138,196,0.65)" />
+            <ellipse cx="154" cy="73" rx="4.5" ry="2.5" fill="rgba(255,138,196,0.65)" />
+            <path d="M 129,72 Q 135,79 141,72" stroke="#fff2ff" stroke-width="2" />
+
+            <text x="94" y="124" text-anchor="middle" fill="#f3d4ff" font-size="10.5" font-family="monospace" letter-spacing="1">chiikawa &amp; hachiware</text>
+          </g>
+        </svg>
+      </figure>
+
+      <!-- Lower-right: Usagi (Chiikawa) doodle -->
+      <figure class="doodle doodle-usagi" style="--pop-delay: 1.65s; --float-delay: -1.8s;">
+        <svg viewBox="0 0 135 145" class="doodle-svg">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Usagi's long bunny ears -->
+            <ellipse cx="52" cy="30" rx="8.5" ry="23" transform="rotate(-10 52 30)" stroke="#fff0b8" stroke-width="2.6" fill="rgba(255,240,184,0.16)" />
+            <ellipse cx="83" cy="30" rx="8.5" ry="23" transform="rotate(10 83 30)" stroke="#fff0b8" stroke-width="2.6" fill="rgba(255,240,184,0.16)" />
+            <!-- Round body -->
+            <path d="M 35,88 Q 33,48 67.5,48 Q 102,48 100,88 Q 102,114 67.5,114 Q 33,114 35,88 Z" stroke="#fff0b8" stroke-width="2.6" fill="rgba(255,240,184,0.15)" />
+            <!-- Energetic arms up! -->
+            <path d="M 36,80 Q 22,68 27,60 M 99,80 Q 113,68 108,60" stroke="#fff0b8" stroke-width="2.5" />
+            <path d="M 54,114 L 54,121 M 81,114 L 81,121" stroke="#fff0b8" stroke-width="2.6" />
+            <!-- Mischievous happy Usagi face -->
+            <circle cx="56" cy="74" r="2.6" fill="#fff0b8" />
+            <circle cx="79" cy="74" r="2.6" fill="#fff0b8" />
+            <ellipse cx="48" cy="81" rx="4.5" ry="2.5" fill="rgba(255,138,196,0.65)" />
+            <ellipse cx="87" cy="81" rx="4.5" ry="2.5" fill="rgba(255,138,196,0.65)" />
+            <path d="M 60,81 Q 64,86 67.5,82 Q 71,86 75,81" stroke="#fff0b8" stroke-width="2.2" />
+            <!-- Tiny sparkle -->
+            <path d="M 114,42 L 114,52 M 109,47 L 119,47" stroke="#ffd4f4" stroke-width="1.8" />
+            <text x="68" y="137" text-anchor="middle" fill="#ffeec2" font-size="10.5" font-family="monospace" letter-spacing="1">usagi ★</text>
+          </g>
+        </svg>
+      </figure>
+
+    </div>
 
     <div class="hud hud-top-right" aria-live="off">
       <span class="rec-dot" aria-hidden="true"></span>
