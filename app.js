@@ -78,8 +78,6 @@
   }
 
   function drawParticles(t, dt) {
-    if (flowersOnlyMode) return;
-
     const w = canvas.width;
     const h = canvas.height;
     const minDim = Math.min(w, h);
@@ -1248,11 +1246,6 @@
     doodlesLayer.classList.toggle("is-hidden", flowersOnlyMode);
     toggleModeBtn.setAttribute("aria-pressed", String(flowersOnlyMode));
     toggleModeBtn.textContent = flowersOnlyMode ? "✦ show greeting" : "✦ flowers only";
-    if (flowersOnlyMode) {
-      burstParticles.length = 0;
-    } else {
-      nextBurstTime = (performance.now() - startTime) * 0.001 + 0.15;
-    }
   });
 
   initAmbientParticles();
