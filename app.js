@@ -7,11 +7,7 @@
   const lettersEl = document.getElementById("stat-letters");
   const coloursEl = document.getElementById("stat-colours");
   const replayBtn = document.getElementById("replay-btn");
-  const toggleModeBtn = document.getElementById("toggle-mode-btn");
-  const greetingOverlay = document.getElementById("greeting-overlay");
 
-  let flowersOnlyMode = false;
-  let greetingPopped = false;
   let bgGrad = null;
 
   // Lightweight New Year particle system (ambient stardust + gentle celebratory sparkle bursts)
@@ -656,7 +652,7 @@
     scaleRow = unit;
     scaleCol = unit / aspectCell;
     centerCol = cols * 0.5;
-    centerRow = rows * 0.545;
+    centerRow = rows * 0.50;
 
     // Cache soft purple-pinkish twilight radial gradient background
     bgGrad = ctx.createRadialGradient(
@@ -1206,13 +1202,7 @@
     ctx.drawImage(sheetCanvas, drawX, drawY);
     ctx.globalCompositeOperation = "source-over";
 
-    // Trigger bendy greeting pop-up as the lilies begin blooming (~2.0s)
-    if (!greetingPopped && t >= 2.0) {
-      greetingPopped = true;
-      greetingOverlay.classList.add("is-popped");
-    }
-
-    // New Year celebratory sparkles & firework bursts (hidden in flowers-only mode)
+    // Ambient sparkles & celebratory bursts
     drawParticles(t, dt);
 
     // Update HUD smoothly
@@ -1223,25 +1213,10 @@
     }
   }
 
-  function resetPopAnimations() {
-    greetingPopped = false;
-    greetingOverlay.classList.remove("is-popped");
-    // Force reflow so CSS pop-up keyframes replay cleanly from the start
-    void greetingOverlay.offsetWidth;
-  }
-
   replayBtn.addEventListener("click", () => {
     startTime = performance.now();
-    nextBurstTime = 2.0;
+    nextBurstTime = 1.0;
     burstParticles.length = 0;
-    resetPopAnimations();
-  });
-
-  toggleModeBtn.addEventListener("click", () => {
-    flowersOnlyMode = !flowersOnlyMode;
-    greetingOverlay.classList.toggle("is-hidden", flowersOnlyMode);
-    toggleModeBtn.setAttribute("aria-pressed", String(flowersOnlyMode));
-    toggleModeBtn.textContent = flowersOnlyMode ? "✦ show greeting" : "✦ flowers only";
   });
 
   initAmbientParticles();

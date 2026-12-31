@@ -3,32 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Happy New Year Nadia — 11 Purple ASCII Lilies</title>
-  <meta name="description" content="Happy New Year Nadia — 11 blooming purple lilies rendered live in 3D-shaded ASCII art." />
+  <title>11 Purple ASCII Lilies</title>
+  <meta name="description" content="11 blooming purple lilies rendered live in 3D-shaded ASCII art." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="stage" aria-label="11 Purple ASCII Lilies Animation">
     <canvas id="ascii-canvas"></canvas>
-
-    <!-- Bendy arched pop-up greeting (animates in as the lilies bloom) -->
-    <header id="greeting-overlay" class="greeting-overlay" aria-live="polite">
-      <svg class="bendy-svg" viewBox="0 0 760 155" role="img" aria-label="happy new year nadia">
-        <defs>
-          <path id="greeting-arc" d="M 45,126 Q 380,14 715,126" fill="none" />
-          <linearGradient id="greeting-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#ffd4f4" />
-            <stop offset="50%" stop-color="#fff4ff" />
-            <stop offset="100%" stop-color="#ffe5b8" />
-          </linearGradient>
-        </defs>
-        <text class="bendy-text">
-          <textPath href="#greeting-arc" startOffset="50%" text-anchor="middle">
-            happy new year nadia
-          </textPath>
-        </text>
-      </svg>
-    </header>
 
     <div class="hud hud-top-right" aria-live="off">
       <span class="rec-dot" aria-hidden="true"></span>
@@ -45,9 +26,6 @@
     </div>
 
     <div class="controls">
-      <button id="toggle-mode-btn" class="ctrl-btn" type="button" aria-pressed="false" title="Toggle between New Year greeting and flowers only">
-        ✦ flowers only
-      </button>
       <button id="replay-btn" class="ctrl-btn" type="button" title="Replay bloom animation">
         ↻ replay
       </button>
