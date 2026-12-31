@@ -545,15 +545,17 @@
       const openAngle = (isInner ? 0.14 : 0.10) + openEased * (isInner ? 1.32 : 1.26);
       const petalLen = size * (isInner ? 1.38 : 1.30);
       // Slimmer petal aspect ratio so all 6 petals have wide, crisp dark spaces between them
-      const maxHalfW = petalLen * (isInner ? 0.162 : 0.142) * (0.45 + 0.55 * openEased);
+      const maxHalfW = petalLen * (isInner ? 0.175 : 0.155) * (0.45 + 0.55 * openEased);
       const zOffset = isInner ? 0.016 : -0.016;
 
       for (let iu = 0; iu <= uSteps; iu++) {
         const u = iu / uSteps;
 
-        // Authentic Oriental lily lanceolate petal contour:
-        // slender claw at throat, graceful belly around u~0.34, long sweeping pointed tip!
-        const contour = Math.pow(u, 0.92) * Math.pow(1 - u, 1.75) * 5.85;
+        // Authentic Oriental lily acuminate petal contour:
+        // curved, fuller inner/mid belly (u~0.20..0.55) that pinches smoothly into a long pointed tip
+        const belly = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.82)), 0.82);
+        const tipPinch = 1.0 - 0.55 * smoothstep(0.52, 0.95, u);
+        const contour = belly * tipPinch;
         const halfW = maxHalfW * contour;
 
         // Trumpet-cupped base transitioning into a sweeping outward-extending recurved tip
