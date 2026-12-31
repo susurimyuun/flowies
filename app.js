@@ -70,116 +70,125 @@
     [144, 232, 148],
   ];
 
-  // 11 Lily Bouquet Layout (arranged with natural 3D angles: front-facing, 3/4 trumpet profiles, upward crowns)
+  // Glazed plum-lavender ceramic pot palette (harmonizes with the purple lilies)
+  const POT_THEME = [
+    [28, 12, 48],     // deep midnight-plum shadow
+    [88, 40, 128],    // smoked amethyst-violet body
+    [164, 114, 208],  // satin lavender-lilac lit curve
+    [234, 214, 250],  // soft pearlescent ceramic highlight
+  ];
+  const POT_BAND_COLOR = [238, 214, 174]; // warm champagne-gold accent band
+
+  // 11 Lily Bouquet Layout (arranged above the ceramic pot with natural 3D angles)
   const LILIES = [
     // 1. Top-Center Crown (tallest, tilted slightly upward)
     {
-      x: 0.01, y: -0.70, z: 0.14,
-      scale: 0.255,
+      x: 0.01, y: -0.72, z: 0.14,
+      scale: 0.25,
       yaw: 0.12, pitch: -0.26, roll: 0.08,
       bendX: -0.05,
       palette: 0,
-      stemStart: 0.0, stemDur: 2.3, bloomStart: 2.0, bloomDur: 3.4,
+      stemStart: 0.15, stemDur: 2.3, bloomStart: 2.1, bloomDur: 3.4,
       phase: 0.18,
     },
     // 2. Upper-Left Peak (tilted outward left)
     {
-      x: -0.52, y: -0.56, z: 0.05,
-      scale: 0.235,
+      x: -0.52, y: -0.58, z: 0.05,
+      scale: 0.23,
       yaw: -0.36, pitch: -0.22, roll: -0.34,
       bendX: -0.18,
       palette: 3,
-      stemStart: 0.15, stemDur: 2.4, bloomStart: 2.4, bloomDur: 3.5,
+      stemStart: 0.25, stemDur: 2.4, bloomStart: 2.5, bloomDur: 3.5,
       phase: 1.05,
     },
     // 3. Upper-Right Peak (3/4 trumpet profile facing right)
     {
-      x: 0.50, y: -0.52, z: 0.06,
-      scale: 0.24,
+      x: 0.50, y: -0.54, z: 0.06,
+      scale: 0.235,
       yaw: 0.44, pitch: -0.20, roll: 0.28,
       bendX: 0.18,
       palette: 1,
-      stemStart: 0.22, stemDur: 2.3, bloomStart: 2.7, bloomDur: 3.4,
+      stemStart: 0.30, stemDur: 2.3, bloomStart: 2.8, bloomDur: 3.4,
       phase: 2.05,
     },
     // 4. Mid-Left Hero (large focal Stargazer facing almost straight forward)
     {
-      x: -0.34, y: -0.14, z: 0.30,
-      scale: 0.285,
+      x: -0.34, y: -0.18, z: 0.30,
+      scale: 0.275,
       yaw: -0.14, pitch: -0.05, roll: -0.14,
       bendX: -0.14,
       palette: 2,
-      stemStart: 0.1, stemDur: 2.1, bloomStart: 1.8, bloomDur: 3.2,
+      stemStart: 0.20, stemDur: 2.1, bloomStart: 1.9, bloomDur: 3.2,
       phase: 0.55,
     },
     // 5. Center-Core Hero (large-medium focal bloom)
     {
-      x: 0.19, y: -0.18, z: 0.25,
-      scale: 0.265,
+      x: 0.19, y: -0.22, z: 0.25,
+      scale: 0.26,
       yaw: 0.16, pitch: -0.08, roll: 0.12,
       bendX: 0.06,
       palette: 0,
-      stemStart: 0.18, stemDur: 2.2, bloomStart: 2.2, bloomDur: 3.3,
+      stemStart: 0.26, stemDur: 2.2, bloomStart: 2.3, bloomDur: 3.3,
       phase: 1.52,
     },
     // 6. Far-Left Mid (graceful outward profile)
     {
-      x: -0.80, y: -0.12, z: 0.02,
-      scale: 0.22,
+      x: -0.80, y: -0.16, z: 0.02,
+      scale: 0.215,
       yaw: -0.52, pitch: -0.06, roll: -0.40,
       bendX: -0.30,
       palette: 1,
-      stemStart: 0.35, stemDur: 2.4, bloomStart: 3.2, bloomDur: 3.3,
+      stemStart: 0.40, stemDur: 2.4, bloomStart: 3.3, bloomDur: 3.3,
       phase: 2.75,
     },
     // 7. Far-Right Mid (graceful outward profile)
     {
-      x: 0.78, y: -0.08, z: 0.02,
-      scale: 0.225,
+      x: 0.78, y: -0.12, z: 0.02,
+      scale: 0.22,
       yaw: 0.50, pitch: -0.05, roll: 0.36,
       bendX: 0.28,
       palette: 4,
-      stemStart: 0.32, stemDur: 2.4, bloomStart: 3.0, bloomDur: 3.4,
+      stemStart: 0.38, stemDur: 2.4, bloomStart: 3.1, bloomDur: 3.4,
       phase: 3.35,
     },
     // 8. Mid-Right Inner
     {
-      x: 0.50, y: 0.24, z: 0.18,
-      scale: 0.245,
+      x: 0.50, y: 0.18, z: 0.18,
+      scale: 0.235,
       yaw: 0.26, pitch: 0.08, roll: 0.22,
       bendX: 0.22,
       palette: 2,
-      stemStart: 0.28, stemDur: 2.2, bloomStart: 2.8, bloomDur: 3.3,
+      stemStart: 0.34, stemDur: 2.2, bloomStart: 2.9, bloomDur: 3.3,
       phase: 4.12,
     },
     // 9. Lower-Left
     {
-      x: -0.58, y: 0.28, z: 0.20,
-      scale: 0.245,
+      x: -0.56, y: 0.20, z: 0.20,
+      scale: 0.235,
       yaw: -0.26, pitch: 0.10, roll: -0.24,
       bendX: -0.24,
       palette: 3,
-      stemStart: 0.24, stemDur: 2.1, bloomStart: 2.5, bloomDur: 3.4,
+      stemStart: 0.30, stemDur: 2.1, bloomStart: 2.6, bloomDur: 3.4,
       phase: 4.88,
     },
     // 10. Lower-Center Front
     {
-      x: -0.07, y: 0.28, z: 0.36,
-      scale: 0.245,
+      x: -0.08, y: 0.20, z: 0.36,
+      scale: 0.235,
       yaw: -0.05, pitch: 0.08, roll: 0.16,
       bendX: -0.04,
       palette: 1,
-      stemStart: 0.40, stemDur: 2.1, bloomStart: 3.4, bloomDur: 3.2,
+      stemStart: 0.45, stemDur: 2.1, bloomStart: 3.5, bloomDur: 3.2,
       phase: 5.52,
     },
-    // 11. Lower-Right Front
+    // 11. Lower-Right Front (positioned cleanly above the pot rim)
     {
-      x: 0.26, y: 0.48, z: 0.28,
-      scale: 0.23,
+      x: 0.26, y: 0.34, z: 0.28,
+      scale: 0.22,
       yaw: 0.16, pitch: 0.14, roll: 0.08,
       bendX: 0.12,
       palette: 4,
-      stemStart: 0.44, stemDur: 2.0, bloomStart: 3.6, bloomDur: 3.3,
+      stemStart: 0.48, stemDur: 2.0, bloomStart: 3.7, bloomDur: 3.3,
       phase: 0.92,
     },
   ];
@@ -348,14 +357,14 @@
     kindBuf = new Uint8Array(cellCount);
 
     const aspectCell = glyphW / glyphH;
-    const availH = rows * 0.44;
-    const availW = (cols * 0.44) * aspectCell;
+    const availH = rows * 0.425;
+    const availW = (cols * 0.43) * aspectCell;
     const unit = Math.min(availH, availW);
 
     scaleRow = unit;
     scaleCol = unit / aspectCell;
     centerCol = cols * 0.5;
-    centerRow = rows * 0.51;
+    centerRow = rows * 0.495;
   }
 
   function clearBuffers() {
@@ -393,18 +402,18 @@
   const tmpPos = [0, 0, 0];
   const tmpNrm = [0, 0, 0];
 
-  // Evaluate a point on a lily's stem bezier curve
+  // Evaluate a point on a lily's stem bezier curve (anchored inside the ceramic pot)
   function evalStemPoint(lily, u, swayX, swayY, out) {
-    const baseX = lily.x * 0.05;
-    const baseY = 1.06;
-    const baseZ = -0.58 + lily.z * 0.15;
+    const baseX = lily.x * 0.14;
+    const baseY = 0.72; // stems emerge cleanly from inside the pot opening
+    const baseZ = -0.54 + lily.z * 0.14;
 
     const tipX = lily.x + swayX;
     const tipY = lily.y + swayY;
     const tipZ = -0.44 + lily.z * 0.15;
 
-    const ctrlX = (baseX + tipX) * 0.5 + lily.bendX * 0.65 + swayX * 0.45;
-    const ctrlY = baseY * 0.42 + tipY * 0.58;
+    const ctrlX = (baseX + tipX) * 0.5 + lily.bendX * 0.60 + swayX * 0.45;
+    const ctrlY = baseY * 0.46 + tipY * 0.54;
     const ctrlZ = (baseZ + tipZ) * 0.5 - 0.04;
 
     const inv = 1 - u;
@@ -413,20 +422,20 @@
     out[2] = inv * inv * baseZ + 2 * inv * u * ctrlZ + u * u * tipZ;
   }
 
-  // Render slender curved green stem
+  // Render slender curved green stem emerging from inside the ceramic pot
   function renderStem(lily, stemProg, swayX, swayY) {
     if (stemProg <= 0.001) return;
 
-    const baseX = lily.x * 0.05;
-    const baseY = 1.06;
-    const baseZ = -0.58 + lily.z * 0.15;
+    const baseX = lily.x * 0.14;
+    const baseY = 0.72;
+    const baseZ = -0.54 + lily.z * 0.14;
 
     const tipX = lily.x + swayX;
     const tipY = lily.y + swayY;
     const tipZ = -0.44 + lily.z * 0.15;
 
-    const ctrlX = (baseX + tipX) * 0.5 + lily.bendX * 0.65 + swayX * 0.45;
-    const ctrlY = baseY * 0.42 + tipY * 0.58;
+    const ctrlX = (baseX + tipX) * 0.5 + lily.bendX * 0.60 + swayX * 0.45;
+    const ctrlY = baseY * 0.46 + tipY * 0.54;
     const ctrlZ = (baseZ + tipZ) * 0.5 - 0.04;
 
     const steps = 150;
@@ -510,6 +519,133 @@
     }
   }
 
+  // Render a glazed plum-lavender artisan ceramic pot holding the bouquet
+  function renderPot(potAlpha) {
+    if (potAlpha <= 0.01) return;
+
+    const potTopY = 0.64;
+    const potBotY = 1.05;
+    const potH = potBotY - potTopY;
+    const potCenterZ = -0.52;
+
+    const ySteps = 72;
+    const aSteps = 84;
+
+    // 1. Dark recessed soil/interior opening ellipse (behind stems)
+    for (let ir = 0; ir <= 16; ir++) {
+      const rFrac = ir / 16;
+      const rx = 0.255 * rFrac;
+      const ry = 0.036 * rFrac;
+      for (let ia = 0; ia < 60; ia++) {
+        const ang = (ia / 60) * Math.PI * 2;
+        const wx = Math.cos(ang) * rx;
+        const wy = potTopY + 0.015 + Math.sin(ang) * ry;
+        const wz = potCenterZ - 0.12 + Math.sin(ang) * 0.04;
+        const col = Math.round(centerCol + wx * scaleCol);
+        const row = Math.round(centerRow + wy * scaleRow);
+        const shade = (0.14 + 0.08 * (1 - rFrac)) * potAlpha;
+        plotCell(col, row, wz, shade, 26 * potAlpha, 12 * potAlpha, 40 * potAlpha, 1);
+      }
+    }
+
+    // 2. Sculpted 3D lathe ceramic pot body (back rim sits behind stems, front wall sits in front of stems!)
+    for (let iy = 0; iy <= ySteps; iy++) {
+      const v = iy / ySteps; // 0 = top rolled rim, 1 = tapered base foot
+      const wy = potTopY + v * potH;
+
+      // Graceful artisan planter/vase profile:
+      // flared rolled lip (v=0..0.11), slight neck tuck (v=0.14), rounded belly (v=0.40), tapered foot (v=1.0)
+      let radius;
+      if (v < 0.11) {
+        const rv = v / 0.11;
+        radius = 0.275 + 0.018 * Math.sin(rv * Math.PI);
+      } else {
+        const bv = (v - 0.11) / 0.89;
+        radius = 0.260 + 0.052 * Math.sin(bv * Math.PI * 0.82) - 0.098 * Math.pow(bv, 1.35);
+      }
+
+      // Approximate slope dr/dy for 3D surface normal
+      const dr =
+        v < 0.11
+          ? 0.018 * Math.cos((v / 0.11) * Math.PI) * 2.5
+          : 0.052 * Math.cos(((v - 0.11) / 0.89) * Math.PI * 0.82) * 0.8 - 0.12 * v;
+
+      // Subtle decorative bands on the ceramic glaze
+      const isRim = v < 0.095;
+      const isGoldBand = v > 0.145 && v < 0.195;
+      const isLowerGroove = v > 0.83 && v < 0.87;
+
+      // Draw full 360° for the top rim (so back rim peeks behind stems), front 180° for the pot wall
+      const startAng = isRim ? -Math.PI : 0;
+      const endAng = Math.PI;
+
+      for (let ia = 0; ia <= aSteps; ia++) {
+        const ang = startAng + (ia / aSteps) * (endAng - startAng);
+        const cosA = Math.cos(ang);
+        const sinA = Math.sin(ang); // > 0 is front wall, < 0 is back rim
+
+        const wx = cosA * radius;
+        // Slight elliptical perspective foreshortening vertically
+        const wyPersp = wy + sinA * 0.036 * (1 - 0.35 * v);
+        // Front wall of pot sits in front of stems (baseZ ~ -0.54) so stems emerge from inside!
+        const wz = potCenterZ + sinA * 0.22;
+
+        // 3D outward surface normal
+        const nx = cosA;
+        const ny = -dr * 0.9 - (isRim ? 0.32 : 0);
+        const nz = sinA;
+        const nLen = Math.hypot(nx, ny, nz) || 1;
+
+        const ndotl = Math.max(
+          0,
+          (nx / nLen) * KEY_LIGHT[0] +
+            (ny / nLen) * KEY_LIGHT[1] +
+            (nz / nLen) * KEY_LIGHT[2]
+        );
+
+        // Soft glossy ceramic specular sheen on the upper-left curve
+        const spec = Math.pow(ndotl, 6.0) * 0.34;
+        // Gentle rim-light on right edge so the silhouette reads cleanly against pure black
+        const rightRim = Math.pow(Math.max(0, cosA), 3.0) * 0.18;
+        const bottomAO = 0.72 + 0.28 * (1 - v);
+
+        const lum = clamp((0.18 + 0.74 * ndotl + spec + rightRim) * bottomAO, 0.10, 1.0);
+
+        let r, g, b;
+        if (isGoldBand) {
+          const gShade = clamp(0.42 + 0.72 * ndotl + spec * 0.8, 0.22, 1.15);
+          r = clamp(POT_BAND_COLOR[0] * gShade, 0, 255);
+          g = clamp(POT_BAND_COLOR[1] * gShade, 0, 255);
+          b = clamp(POT_BAND_COLOR[2] * gShade, 0, 255);
+        } else {
+          const colorT = clamp(
+            lum + (isRim ? 0.14 : 0) - (isLowerGroove ? 0.16 : 0),
+            0.04,
+            1.0
+          );
+          sampleTheme(POT_THEME, colorT, tmpCol);
+          r = tmpCol[0];
+          g = tmpCol[1];
+          b = tmpCol[2];
+        }
+
+        const col = Math.round(centerCol + wx * scaleCol);
+        const row = Math.round(centerRow + wyPersp * scaleRow);
+
+        plotCell(
+          col,
+          row,
+          wz,
+          lum * potAlpha,
+          Math.round(r * potAlpha),
+          Math.round(g * potAlpha),
+          Math.round(b * potAlpha),
+          1
+        );
+      }
+    }
+  }
+
   // Render a botanical 3D 6-petal Stargazer lily
   function renderLily(lily, t, bloom, swayX, swayY) {
     if (bloom <= 0.001) return;
@@ -541,8 +677,12 @@
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
 
-      // Trumpet unfurl angle: closed teardrop bud -> gracefully recurved wide Stargazer petals
-      const openAngle = (isInner ? 0.14 : 0.10) + openEased * (isInner ? 1.32 : 1.26);
+      // Organic per-petal lateral bend direction so petals curve gracefully instead of pointing straight
+      const bendSign = Math.sin(p * 2.1 + lily.phase * 1.7) >= 0 ? 1 : -1;
+      const bendAmt = (0.095 + 0.045 * Math.abs(Math.cos(p * 1.7 + lily.phase))) * bendSign;
+
+      // Trumpet unfurl angle: closed teardrop bud -> gracefully bent & recurved Stargazer petals
+      const openAngle = (isInner ? 0.14 : 0.10) + openEased * (isInner ? 1.30 : 1.24);
       const petalLen = size * (isInner ? 1.38 : 1.30);
       // Slimmer petal aspect ratio so all 6 petals have wide, crisp dark spaces between them
       const maxHalfW = petalLen * (isInner ? 0.175 : 0.155) * (0.45 + 0.55 * openEased);
@@ -558,37 +698,44 @@
         const contour = belly * tipPinch;
         const halfW = maxHalfW * contour;
 
-        // Trumpet-cupped base transitioning into a sweeping outward-extending recurved tip
+        // Pronounced 3D trumpet arch + bent/recurved tip + subtle lateral organic sweep
         const radArch =
-          u * petalLen * Math.sin(openAngle * 0.88) +
-          0.10 * petalLen * openEased * Math.sin(Math.PI * u);
+          u * petalLen * Math.sin(openAngle * 0.85) +
+          0.14 * petalLen * openEased * Math.sin(Math.PI * u) -
+          0.07 * petalLen * openEased * Math.pow(u, 3.0);
         const fwdArch =
-          u * petalLen * Math.cos(openAngle * 0.88) -
-          0.38 * petalLen * openEased * Math.pow(u, 2.2) +
+          u * petalLen * Math.cos(openAngle * 0.85) -
+          0.62 * petalLen * openEased * Math.pow(u, 2.05) +
           zOffset;
+        const sideCurve =
+          bendAmt * petalLen * openEased * Math.pow(u, 1.55);
+        // Gentle downward gravity bow on the outer half of each petal
+        const gravityDroop =
+          0.13 * petalLen * openEased * Math.pow(u, 2.0);
 
         // Approximate derivatives along u for crisp 3D surface normals
         const dRad =
-          petalLen * Math.sin(openAngle * 0.88) +
-          0.10 * Math.PI * petalLen * openEased * Math.cos(Math.PI * u);
+          petalLen * Math.sin(openAngle * 0.85) +
+          0.14 * Math.PI * petalLen * openEased * Math.cos(Math.PI * u) -
+          0.21 * petalLen * openEased * u * u;
         const dFwd =
-          petalLen * Math.cos(openAngle * 0.88) -
-          0.38 * 2.2 * petalLen * openEased * Math.pow(u, 1.2);
+          petalLen * Math.cos(openAngle * 0.85) -
+          0.62 * 2.05 * petalLen * openEased * Math.pow(u, 1.05);
 
         for (let iv = -vSteps; iv <= vSteps; iv++) {
           const v = iv / vSteps; // -1 .. 1 across width
           const absV = Math.abs(v);
-          const across = v * halfW;
+          const across = v * halfW + sideCurve;
 
           // Subtle organic ruffled margin + central midrib groove (classic Stargazer lily)
           const ruffle =
-            Math.sin(u * 14.0 + p * 2.3) * 0.014 * size * (v * v) * openEased;
-          const cup = (1 - v * v) * 0.030 * size * (0.45 + 0.55 * openEased);
+            Math.sin(u * 13.0 + p * 2.3) * 0.018 * size * (v * v) * openEased;
+          const cup = (1 - v * v) * 0.032 * size * (0.45 + 0.55 * openEased);
           const midrib = -Math.exp(-absV * 10.5) * 0.018 * size;
           const localZ = fwdArch + cup + midrib + ruffle;
 
           const lx = radArch * cosA - across * sinA;
-          const ly = radArch * sinA + across * cosA;
+          const ly = radArch * sinA + across * cosA + gravityDroop;
           const lz = localZ;
 
           // Surface normal
@@ -784,6 +931,10 @@
     const stemProgs = new Float32Array(LILIES.length);
     const swayXs = new Float32Array(LILIES.length);
     const swayYs = new Float32Array(LILIES.length);
+
+    // 0. Render the glazed plum-lavender ceramic pot holding the bouquet
+    const potAlpha = smoothstep(0.0, 0.7, t);
+    renderPot(potAlpha);
 
     // 1. Render all 11 stems + 11 Stargazer lilies into the 3D ASCII z-buffer
     for (let i = 0; i < LILIES.length; i++) {
