@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Purple ASCII Lilies — 11 Blooms</title>
+  <meta name="description" content="11 blooming purple lilies rendered live in 3D-shaded ASCII art." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage" aria-label="11 Purple ASCII Lilies Animation">
+    <canvas id="ascii-canvas"></canvas>
+
+    <div class="hud hud-top-right" aria-live="off">
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span id="timer-text">0.00 s</span>
+    </div>
+
+    <div class="hud hud-bottom-left" aria-live="off">
+      <div class="hud-title">11 purple lilies</div>
+      <div class="hud-stats">
+        <span>letters <strong id="stat-letters">0</strong></span>
+        <span class="stat-gap"></span>
+        <span>colours <strong id="stat-colours">0</strong></span>
+      </div>
+    </div>
+
+    <button id="replay-btn" class="replay-btn" type="button" title="Replay bloom animation">
+      ↻ replay
+    </button>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
