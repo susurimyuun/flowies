@@ -7,6 +7,158 @@
   const lettersEl = document.getElementById("stat-letters");
   const coloursEl = document.getElementById("stat-colours");
   const replayBtn = document.getElementById("replay-btn");
+  const toggleModeBtn = document.getElementById("toggle-mode-btn");
+  const greetingOverlay = document.getElementById("greeting-overlay");
+
+  let flowersOnlyMode = false;
+
+  // Lightweight New Year particle system (ambient stardust + gentle celebratory sparkle bursts)
+  const PARTICLE_COLORS = [
+    [248, 224, 166], // warm champagne gold
+    [246, 236, 255], // pearlescent white
+    [216, 146, 255], // soft luminous lavender
+    [238, 126, 232], // orchid sparkle
+    [255, 240, 198], // bright starlight gold
+  ];
+
+  const ambientParticles = [];
+  const burstParticles = [];
+  let nextBurstTime = 0.6;
+  let lastParticleTick = performance.now();
+
+  function initAmbientParticles() {
+    ambientParticles.length = 0;
+    const count = 48;
+    for (let i = 0; i < count; i++) {
+      const col = PARTICLE_COLORS[i % PARTICLE_COLORS.length];
+      ambientParticles.push({
+        x: Math.random(),
+        y: Math.random(),
+        vy: 0.018 + Math.random() * 0.032,
+        vx: (Math.random() - 0.5) * 0.012,
+        size: 1.2 + Math.random() * 2.1,
+        phase: Math.random() * Math.PI * 2,
+        speed: 1.8 + Math.random() * 2.8,
+        star: Math.random() > 0.58,
+        r: col[0],
+        g: col[1],
+        b: col[2],
+      });
+    }
+  }
+
+  function spawnSparkleBurst() {
+    // Place delicate bursts in the upper/side framing around the greeting and bouquet
+    const bx = 0.14 + Math.random() * 0.72;
+    const by = 0.08 + Math.random() * 0.34;
+    const count = 18 + Math.floor(Math.random() * 10);
+    const colA = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
+    const colB = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
+
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.22;
+      const spd = 0.045 + Math.random() * 0.095;
+      const col = (i & 1) === 0 ? colA : colB;
+      burstParticles.push({
+        x: bx,
+        y: by,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd * 0.85,
+        age: 0,
+        life: 1.1 + Math.random() * 0.8,
+        size: 1.4 + Math.random() * 1.9,
+        r: col[0],
+        g: col[1],
+        b: col[2],
+      });
+    }
+  }
+
+  function drawParticles(t, dt) {
+    if (flowersOnlyMode) return;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const minDim = Math.min(w, h);
+
+    // Trigger occasional delicate New Year sparkle bursts
+    if (t >= nextBurstTime) {
+      spawnSparkleBurst();
+      nextBurstTime = t + 1.5 + Math.random() * 1.6;
+    }
+
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+
+    // 1. Floating stardust & twinkling sparkles
+    for (let i = 0; i < ambientParticles.length; i++) {
+      const p = ambientParticles[i];
+      p.y -= p.vy * dt;
+      p.x += (p.vx + Math.sin(t * 0.7 + p.phase) * 0.005) * dt;
+      if (p.y < -0.02) {
+        p.y = 1.02;
+        p.x = Math.random();
+      }
+      if (p.x < -0.02) p.x = 1.02;
+      if (p.x > 1.02) p.x = -0.02;
+
+      const twinkle = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(t * p.speed + p.phase));
+      const px = p.x * w;
+      const py = p.y * h;
+      const rad = p.size * (minDim / 780);
+
+      // Soft halo
+      ctx.fillStyle = `rgba(${p.r},${p.g},${p.b},${(twinkle * 0.28).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(px, py, rad * 2.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bright core
+      ctx.fillStyle = `rgba(${p.r},${p.g},${p.b},${(twinkle * 0.92).toFixed(3)})`;
+      if (p.star && twinkle > 0.62) {
+        const arm = rad * 2.6;
+        ctx.fillRect(px - arm, py - 0.6, arm * 2, 1.2);
+        ctx.fillRect(px - 0.6, py - arm, 1.2, arm * 2);
+      } else {
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 2. Celebratory firework/sparkle bursts
+    for (let i = burstParticles.length - 1; i >= 0; i--) {
+      const bp = burstParticles[i];
+      bp.age += dt;
+      if (bp.age >= bp.life) {
+        burstParticles.splice(i, 1);
+        continue;
+      }
+      const prog = bp.age / bp.life;
+      const drag = Math.pow(0.96, dt * 30);
+      bp.vx *= drag;
+      bp.vy = bp.vy * drag + 0.024 * dt; // gentle gravity drift
+      bp.x += bp.vx * dt;
+      bp.y += bp.vy * dt;
+
+      const alpha = (1 - prog) * (1 - prog);
+      const px = bp.x * w;
+      const py = bp.y * h;
+      const rad = bp.size * (1 - 0.4 * prog) * (minDim / 780);
+
+      ctx.fillStyle = `rgba(${bp.r},${bp.g},${bp.b},${(alpha * 0.30).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(px, py, rad * 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(${bp.r},${bp.g},${bp.b},${(alpha * 0.95).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(px, py, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
 
   const RAMP = " .'`^,:;i!lI><~+_-?1tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@";
   const EDGE_CHARS = ["|", "-", "/", "\\"];
@@ -497,14 +649,14 @@
     kindBuf = new Uint8Array(cellCount);
 
     const aspectCell = glyphW / glyphH;
-    const availH = rows * 0.425;
+    const availH = rows * 0.405;
     const availW = (cols * 0.43) * aspectCell;
     const unit = Math.min(availH, availW);
 
     scaleRow = unit;
     scaleCol = unit / aspectCell;
     centerCol = cols * 0.5;
-    centerRow = rows * 0.495;
+    centerRow = rows * 0.525;
 
     buildPotCache();
   }
@@ -1032,10 +1184,16 @@
     ctx.globalAlpha = 0.50;
     ctx.drawImage(bloomMidCanvas, drawX, drawY, sheetCanvas.width, sheetCanvas.height);
 
+    const dt = clamp((now - lastParticleTick) * 0.001, 0.001, 0.1);
+    lastParticleTick = now;
+
     // Crisp glowing ASCII sheet on top
     ctx.globalAlpha = 1.0;
     ctx.drawImage(sheetCanvas, drawX, drawY);
     ctx.globalCompositeOperation = "source-over";
+
+    // New Year celebratory sparkles & firework bursts (hidden in flowers-only mode)
+    drawParticles(t, dt);
 
     // Update HUD smoothly
     timerEl.textContent = `${t.toFixed(2)} s`;
@@ -1047,8 +1205,23 @@
 
   replayBtn.addEventListener("click", () => {
     startTime = performance.now();
+    nextBurstTime = 0.6;
+    burstParticles.length = 0;
   });
 
+  toggleModeBtn.addEventListener("click", () => {
+    flowersOnlyMode = !flowersOnlyMode;
+    greetingOverlay.classList.toggle("is-hidden", flowersOnlyMode);
+    toggleModeBtn.setAttribute("aria-pressed", String(flowersOnlyMode));
+    toggleModeBtn.textContent = flowersOnlyMode ? "✦ show greeting" : "✦ flowers only";
+    if (flowersOnlyMode) {
+      burstParticles.length = 0;
+    } else {
+      nextBurstTime = (performance.now() - startTime) * 0.001 + 0.15;
+    }
+  });
+
+  initAmbientParticles();
   window.addEventListener("resize", resize);
   resize();
   requestAnimationFrame(renderFrame);

@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Purple ASCII Lilies — 11 Blooms</title>
-  <meta name="description" content="11 blooming purple lilies rendered live in 3D-shaded ASCII art." />
+  <title>Happy New Year Nadia — 11 Purple ASCII Lilies</title>
+  <meta name="description" content="Happy New Year Nadia — 11 blooming purple lilies rendered live in 3D-shaded ASCII art." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="stage" aria-label="11 Purple ASCII Lilies Animation">
     <canvas id="ascii-canvas"></canvas>
+
+    <header id="greeting-overlay" class="greeting-overlay" aria-live="polite">
+      <h1 class="greeting-text">happy new year nadia</h1>
+    </header>
 
     <div class="hud hud-top-right" aria-live="off">
       <span class="rec-dot" aria-hidden="true"></span>
@@ -25,9 +29,14 @@
       </div>
     </div>
 
-    <button id="replay-btn" class="replay-btn" type="button" title="Replay bloom animation">
-      ↻ replay
-    </button>
+    <div class="controls">
+      <button id="toggle-mode-btn" class="ctrl-btn" type="button" aria-pressed="false" title="Toggle between New Year greeting and flowers only">
+        ✦ flowers only
+      </button>
+      <button id="replay-btn" class="ctrl-btn" type="button" title="Replay bloom animation">
+        ↻ replay
+      </button>
+    </div>
   </main>
 
   <script src="app.js"></script>
