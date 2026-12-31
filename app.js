@@ -532,8 +532,8 @@
     const size = lily.scale * (0.28 + 0.72 * openEased);
 
     // 6 distinct long lanceolate petals (3 inner slightly wider, 3 outer slightly narrower & behind)
-    const uSteps = 48;
-    const vSteps = 22;
+    const uSteps = 58;
+    const vSteps = 20;
 
     for (let p = 0; p < 6; p++) {
       const isInner = (p % 2) === 1;
@@ -542,36 +542,36 @@
       const sinA = Math.sin(angle);
 
       // Trumpet unfurl angle: closed teardrop bud -> gracefully recurved wide Stargazer petals
-      const openAngle = (isInner ? 0.14 : 0.10) + openEased * (isInner ? 1.28 : 1.22);
-      const petalLen = size * (isInner ? 1.18 : 1.12);
-      // Narrower petal aspect ratio so all 6 petals have crisp, dramatic V-gaps like real lilies!
-      const maxHalfW = petalLen * (isInner ? 0.245 : 0.215) * (0.48 + 0.52 * openEased);
+      const openAngle = (isInner ? 0.14 : 0.10) + openEased * (isInner ? 1.32 : 1.26);
+      const petalLen = size * (isInner ? 1.38 : 1.30);
+      // Slimmer petal aspect ratio so all 6 petals have wide, crisp dark spaces between them
+      const maxHalfW = petalLen * (isInner ? 0.162 : 0.142) * (0.45 + 0.55 * openEased);
       const zOffset = isInner ? 0.016 : -0.016;
 
       for (let iu = 0; iu <= uSteps; iu++) {
         const u = iu / uSteps;
 
         // Authentic Oriental lily lanceolate petal contour:
-        // slender claw at throat, graceful belly around u~0.39, tapering to a sharp pointed lily tip!
-        const contour = Math.pow(u, 0.85) * Math.pow(1 - u, 1.35) * 4.35;
-        const halfW = maxHalfW * contour * 1.12;
+        // slender claw at throat, graceful belly around u~0.34, long sweeping pointed tip!
+        const contour = Math.pow(u, 0.92) * Math.pow(1 - u, 1.75) * 5.85;
+        const halfW = maxHalfW * contour;
 
-        // Trumpet-cupped base transitioning into a sweeping backward recurve at the petal tip
+        // Trumpet-cupped base transitioning into a sweeping outward-extending recurved tip
         const radArch =
-          u * petalLen * Math.sin(openAngle * 0.84) +
-          0.11 * petalLen * openEased * Math.sin(Math.PI * u);
+          u * petalLen * Math.sin(openAngle * 0.88) +
+          0.10 * petalLen * openEased * Math.sin(Math.PI * u);
         const fwdArch =
-          u * petalLen * Math.cos(openAngle * 0.84) -
-          0.54 * petalLen * openEased * Math.pow(u, 2.15) +
+          u * petalLen * Math.cos(openAngle * 0.88) -
+          0.38 * petalLen * openEased * Math.pow(u, 2.2) +
           zOffset;
 
         // Approximate derivatives along u for crisp 3D surface normals
         const dRad =
-          petalLen * Math.sin(openAngle * 0.84) +
-          0.11 * Math.PI * petalLen * openEased * Math.cos(Math.PI * u);
+          petalLen * Math.sin(openAngle * 0.88) +
+          0.10 * Math.PI * petalLen * openEased * Math.cos(Math.PI * u);
         const dFwd =
-          petalLen * Math.cos(openAngle * 0.84) -
-          0.54 * 2.15 * petalLen * openEased * Math.pow(u, 1.15);
+          petalLen * Math.cos(openAngle * 0.88) -
+          0.38 * 2.2 * petalLen * openEased * Math.pow(u, 1.2);
 
         for (let iv = -vSteps; iv <= vSteps; iv++) {
           const v = iv / vSteps; // -1 .. 1 across width
